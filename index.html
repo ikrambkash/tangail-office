@@ -1,0 +1,435 @@
+<!DOCTYPE html>
+<html lang="bn"><head><meta charset="utf-8">
+<script>
+// নিচের কোটেশনের ভেতরে আপনার Web app-এর লিংক বসান (শেষে /exec)
+window.API_URL = "এখানে লিংক বসান";
+</script>
+<meta name="robots" content="noindex,nofollow"><meta name="theme-color" content="#c9155a">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23c9155a'/%3E%3Cpath d='M12 32L32 14l20 18v20H12z' fill='%23fff'/%3E%3Cpath d='M27 38h10v14H27z' fill='%23ffc93c'/%3E%3C/svg%3E">
+<title>টাঙ্গাইল টিম অফিস</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+Da+2:wght@600;700&family=Hind+Siliguri:wght@400;500;600&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#1c0b18);--ink:light-dark(#2b0d22,#fbe9f1);--mut:light-dark(#6d4a60,#cfa9be);--line:light-dark(#ecd3df,#4a2540);--soft:light-dark(#fdeff5,#2e1428);--pk:light-dark(#c9155a,#8f0f42);--pkt:light-dark(#b50f4e,#ff8ab4);--yl:#ffc93c;--ok:light-dark(#0b6b57,#6fdcc0);--bad:light-dark(#b3261e,#ff9d94);--wall:light-dark(#ffd3e2,#4b1d3c);--wall2:light-dark(#fbb9d0,#3a142e);--floor:light-dark(#d99a68,#6b4030);--road:light-dark(#6a6280,#2c2640);--sky:light-dark(#a9e0ff,#1e2a5c)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 'Hind Siliguri','Noto Sans Bengali',sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:'Baloo Da 2','Hind Siliguri',sans-serif;line-height:1.15;margin:0;font-weight:700}
+h1{font-size:34px}h2{font-size:26px;margin-bottom:6px}h3{font-size:19px}p{margin:0 0 12px}
+button,input,select,textarea{font:inherit;color:inherit}button{cursor:pointer;min-height:44px}
+:focus-visible{outline:3px solid var(--yl);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head><body>
+<style>
+#app{display:grid;grid-template-columns:minmax(0,1fr)}
+#left{background:var(--pk);color:#fff;padding:16px 0 0}
+#left header,#who{padding-inline:16px}
+#left header p{margin:4px 0 12px;font-size:14px}
+.hd{display:flex;justify-content:space-between;align-items:center;gap:10px}#h1{font-size:clamp(25px,7.4vw,34px)}#lang{display:flex;flex:none;border:2px solid #fff;border-radius:12px;overflow:hidden}#lang button{border:0;background:none;color:#fff;padding:0 9px;font-size:14px}#lang button[aria-pressed=true]{background:#fff;color:#8f0f42;font-weight:600}
+#who{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:6px;margin-bottom:12px}
+#who button{border:2px solid transparent;border-radius:12px;background:#ffffff26;color:#fff;padding:4px 0;font-size:13px;line-height:1.2;overflow:hidden}
+#who button[aria-pressed=true]{background:var(--yl);color:#2b0d22;font-weight:600}
+#who svg{display:block;margin:0 auto;height:38px;width:38px}
+#sc{display:block;width:100%;height:auto}
+#sc text{font:600 12.5px 'Hind Siliguri',sans-serif;text-anchor:middle}
+#sc .ch{transition:transform 1.1s ease-in-out}
+@media(min-width:900px){#app{grid-template-columns:minmax(0,46%) minmax(0,1fr);min-height:100vh}#left{position:sticky;top:0;height:100vh;display:flex;flex-direction:column}#sc{flex:1;min-height:0;background:linear-gradient(var(--wall) 48%,var(--road) 62%)}}
+</style>
+<div id="gate"></div>
+<div id="app" hidden>
+<section id="left" aria-label="অফিস">
+<header><div class="hd"><h1 id="h1">টাঙ্গাইল টিম অফিস</h1><div id="lang" role="group" aria-label="ভাষা / Language"><button data-a="lang" data-v="bn">বাংলা</button><button data-a="lang" data-v="en">English</button></div></div><p id="hp"><span id="hd"></span> · <span id="net" role="status"></span></p></header>
+<div id="who" role="group" aria-label="কে ব্যবহার করছেন"></div>
+<svg id="sc" viewBox="0 0 360 404" role="img" aria-label="অফিসের ছবি: ওপরে বসের ডেস্ক, মাঝে পাঁচ টিএমের ডেস্ক, নিচে তাঁদের লোকেশন"></svg>
+</section>
+<style>
+main{padding:18px 16px 60px;max-width:760px}
+#tabs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin-bottom:20px}
+#tabs button{border:0;border-radius:10px;background:var(--soft);font-size:14px;line-height:1.2;padding:6px 2px}
+#tabs button[aria-pressed=true]{background:var(--pk);color:#fff;font-weight:600}
+.box{border:1px solid var(--line);border-radius:14px;padding:14px;margin-bottom:14px}
+.row{display:flex;justify-content:space-between;gap:12px;padding:7px 0;border-top:1px solid var(--line)}
+.row>:last-child{text-align:right;font-weight:600;font-variant-numeric:tabular-nums}
+label,.lb{display:block;font-size:14px;color:var(--mut);margin-bottom:4px}
+input:not([type=checkbox]):not([type=file]),select,textarea{width:100%;min-height:46px;border:1.5px solid var(--line);border-radius:10px;background:var(--bg);padding:8px 10px;font-size:16px}
+textarea{min-height:150px;line-height:1.45}
+input[type=checkbox]{width:22px;height:22px;accent-color:#c9155a}
+input[type=file]{width:100%;min-height:44px}
+.g2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-bottom:12px}
+.g3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:10px 0}
+.f{margin-bottom:12px}
+.b{border:0;border-radius:12px;background:var(--pk);color:#fff;font-weight:600;padding:10px 16px;width:100%}
+.b2{border:1.5px solid var(--pkt);border-radius:12px;background:none;color:var(--pkt);font-weight:600;padding:8px 14px}
+.bs{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}.bs>*{flex:1 1 130px}
+.pick{display:flex;flex-wrap:wrap;gap:8px}
+.pick button{border:1.5px solid var(--line);border-radius:10px;background:none;padding:6px 12px;flex:1 1 auto}
+.pick button[aria-pressed=true]{background:var(--yl);border-color:var(--yl);color:#2b0d22;font-weight:600}
+.pick .sw{flex:0 0 44px;width:44px;height:44px;padding:0}.pick .sw[aria-pressed=true]{outline:3px solid var(--pkt);outline-offset:2px}
+.s{font-size:14px;color:var(--mut)}.ok{color:var(--ok);font-weight:600}.bad{color:var(--bad);font-weight:600}
+.err{overflow-wrap:anywhere;color:var(--bad);font-size:14px;min-height:21px}
+.urg{background:var(--pk);color:#fff;border:0}.urg .s,.urg label,.urg .lb{color:#ffe1ec}.urg .b2{border-color:#fff;color:#fff}.urg .bad,.urg .ok{color:#fff}
+.box>.row:first-child{border-top:0}.big{font:700 34px/1.1 'Baloo Da 2',sans-serif;font-variant-numeric:tabular-nums}
+.li{display:grid;grid-template-columns:44px minmax(0,1fr);gap:6px;padding:8px 0;border-top:1px solid var(--line)}.li:first-child{border-top:0}
+.tk{width:44px;height:44px;border:0;background:none;padding:8px}.tk svg{display:block;width:28px;height:28px}.li b{display:block;font-size:17px;line-height:1.35}.li .bs{margin:8px 0 2px}.li.dn b{text-decoration:line-through;color:var(--mut);font-weight:500}
+.tag{display:inline-block;background:var(--pk);color:#fff;border-radius:6px;padding:1px 8px;font-size:13px;font-weight:600;margin-left:6px;vertical-align:2px}
+.pic{overflow-x:auto;border:1px solid var(--line);border-radius:10px;margin:10px 0}.pic img{display:block;width:100%;min-width:620px}a.b,a.b2{display:flex;align-items:center;justify-content:center;text-align:center;text-decoration:none;min-height:44px}.wa{background:#0b6b57}
+.bar{height:12px;border-radius:6px;background:var(--soft);overflow:hidden;margin:6px 0 16px}.bar i{display:block;height:100%;background:var(--yl)}
+summary{min-height:44px;display:flex;align-items:center;cursor:pointer;color:var(--pkt);font-weight:600}
+.gh{margin:20px 0 8px}
+.pr{display:grid;grid-template-columns:44px minmax(0,1fr);gap:10px;align-items:start;padding:10px 0;border-top:1px solid var(--line)}.pr svg{width:44px;height:44px}
+.scroll{overflow-x:auto}table{border-collapse:collapse;font-size:13px;width:100%}td,th{padding:6px 8px;border:1px solid var(--line);text-align:right;white-space:nowrap}td:first-child,th:first-child{text-align:left}
+pre{white-space:pre-wrap;font:inherit;background:var(--soft);border-radius:10px;padding:12px;margin:0;overflow-wrap:anywhere}
+#app[hidden],#gate[hidden]{display:none}#gate{min-height:100vh;background:var(--pk);display:grid;place-items:center;padding:20px 16px}.gb{background:var(--bg);border-radius:20px;padding:0 20px 16px;width:100%;max-width:400px;overflow:hidden}.gs{display:flex;justify-content:center;gap:6px;background:var(--wall);margin:0 -20px 18px;padding-top:12px}.gs svg{height:120px;width:78px}.gb h1{font-size:28px;margin-bottom:6px}
+#toast{position:fixed;left:16px;right:16px;bottom:16px;margin:auto;max-width:420px;background:#2b0d22;color:#fff;border:2px solid var(--yl);border-radius:12px;padding:10px 14px;text-align:center;opacity:0;pointer-events:none;transition:opacity .25s}
+#toast.on{opacity:1}
+.ck{display:flex;gap:10px;align-items:center;min-height:44px;color:var(--ink);font-size:16px;margin:0}
+</style>
+<main><nav id="tabs" aria-label="মেনু"></nav><div id="pn"></div></main>
+</div><div id="toast" role="status"></div>
+<script>
+{
+const $=i=>document.getElementById(i),esc=s=>String(s??'').replace(/[&<>"'\u0980-\u09ff]/g,c=>'&#'+c.charCodeAt(0)+';');
+const EN=()=>S.lang=='en',L=(b,e)=>EN()?e:b;
+const esc0=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const bn=s=>EN()?String(s):String(s).replace(/\d/g,d=>'০১২৩৪৫৬৭৮৯'[d]),en=s=>String(s).replace(/[০-৯]/g,d=>'০১২৩৪৫৬৭৮৯'.indexOf(d));
+const f2=x=>x.toFixed(2),pc=(a,b)=>b?(a/b*100).toFixed(1)+'%':'-',sum=a=>a.reduce((x,y)=>x+y,0);
+const num=v=>{const s=en(v??'').trim();return /^(\d+\.?\d*|\.\d+)$/.test(s)?+s:null};
+const WD=['রবিবার','সোমবার','মঙ্গলবার','বুধবার','বৃহস্পতিবার','শুক্রবার','শনিবার'],MB=['জানুয়ারি','ফেব্রুয়ারি','মার্চ','এপ্রিল','মে','জুন','জুলাই','আগস্ট','সেপ্টেম্বর','অক্টোবর','নভেম্বর','ডিসেম্বর'],ME=['January','February','March','April','May','June','July','August','September','October','November','December'];
+const P=s=>{const a=s.split('-');return new Date(+a[0],a[1]-1,+a[2])},I=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
+const add=(s,n)=>{const d=P(s);d.setDate(d.getDate()+n);return I(d)},we=s=>P(s).getDay()>4;
+const prevW=s=>{do s=add(s,-1);while(we(s));return s},nextW=s=>{do s=add(s,1);while(we(s));return s};
+const WE=['Sun','Mon','Tue','Wed','Thu','Fri','Sat'],wd=n=>L(WD[n].replace('বার',''),WE[n]);
+const bd=s=>{const d=P(s);if(EN())return WE[d.getDay()]+', '+d.getDate()+' '+ME[d.getMonth()].slice(0,3);return bn(d.getDate())+' '+MB[d.getMonth()]+', '+WD[d.getDay()]};
+const now=()=>{const d=new Date();return String(d.getHours()).padStart(2,'0')+':'+String(d.getMinutes()).padStart(2,'0')};
+const tb=t=>{let [h,m]=t.split(':');h=+h;if(EN())return (h%12||12)+':'+m+(h<12?' am':' pm');return (h<12?'সকাল ':h<16?'দুপুর ':h<19?'বিকাল ':'রাত ')+bn((h%12||12)+':'+m)};
+const SK=['#f0c39a','#d99f70','#b97a4e','#8a5636'],HC=['#1d1517','#4a2c1d','#7d7d85'],TC=['#ffffff','#1f5fbf','#c9155a','#ffc93c','#0f8a73','#2b2b3a'],BC=['#2d4a7c','#26232e','#8c7a5e'];
+const XP=[[/MTD এচিভ \((\d+)টা হাউজ\)/g,'MTD ach ($1 houses)'],[/ইনভেস্টমেন্ট \((\d+)টা হাউজ\)/g,'Investment ($1 houses)'],[/মার্কেটে, (\d+:\d+ [ap]m) থেকে/g,'In the market since $1'],[/(\d+:\d+ [ap]m) থেকে/g,'since $1'],[/ভিজিট (\d+) এজেন্ট/g,'$1 agents visited'],[/(\d+) এজেন্ট/g,'$1 agents'],[/আজকের ভিজিট, মোট (\d+)টা এজেন্ট/g,"Today's visits, $1 agents in total"],[/(\d+)টা হাউজ বাকি, ওগুলোর সারি ফাঁকা যাবে।/g,'$1 houses pending. Their rows will be blank.'],[/(\d+)টা হাউজ বাকি।/g,'$1 houses pending.'],[/এটা (.*?)-এর মেসেজ, আপনার হাউজের না।/g,'This message is from $1, not one of your houses.'],[/([^>]*?)-এ বসিয়েছি, /g,'Filled in for $1, '],[/DSO (\d+) জনের (\d+) জন উপস্থিত/g,'DSO present: $2 of $1'],[/(\w+) পাইনি/g,'$1 not found']];
+const XD=[["মাসে একবার Excel ফাইলটা দিন। ফাইলের নাম যা-ই হোক, ভেতরের তারিখ দেখে পড়বে। ফাইল এই ডিভাইসের বাইরে যায় না।","Add the Excel file once a month. Any file name works, because it reads the dates inside. The file never leaves this device."],["শুক্র-শনিবার বাদ গেছে, তাই তিন দিনের ঘর একসাথে এসেছে। প্রজেকশন ফাইল থেকে নেওয়া। হিসাব কোটিতে।","Friday and Saturday were skipped, so three days appear together. Projection comes from the file. Figures are in crore."],["যে ঘরে ফর্মুলা আছে তার ওপর পেস্ট করলে ফর্মুলা মুছে যাবে, তাই প্রথমবার একটা কপি শিটে করে দেখুন।","Pasting over a formula deletes it, so try it on a copy of the sheet first."],["হাউজের ক্রম আপনাদের শিটের মতোই। যাঁর দায়িত্ব, তিনি কপি করে পেস্ট করবেন।","Houses are in the same order as your sheet. The person in charge copies and pastes."],["হাউজের মেসেজটা কপি করে এখানে পেস্ট করুন, সংখ্যা নিজে থেকেই বসে যাবে।","Copy the house's message and paste it here. The numbers fill in by themselves."],["না বদলালে ফাইলের সংখ্যাই থাকবে। আগের দিন বদলানো যায় না।","The file's number stays unless you change it. Past days cannot be changed."],["হাউজের নাম পাইনি। DH লাইনটা দেখুন, বা নিচে হাতে বসান।","House name not found. Check the DH line, or enter the numbers below."],["ছুটির মেইলে রিলিভারের পাশে এই নম্বর আর ইমেইল বসবে।","This number and email appear beside the reliever's name in leave mails."],["নিচের ঘরগুলো ইচ্ছা হলে পূরণ করবেন, না করলেও চলবে।","The boxes below are optional."],["শিটে F5 ঘরে পেস্ট হবে। Last Day মানে শনিবার।","Paste at cell F5. Last Day means Saturday."],["আজকের তারিখের WB ঘরে পেস্ট হবে, তিনটা কলাম।","Paste at today's WB cell, three columns."],["এই ফাইলে ডিসেম্বর ২০২৬-এর ৩১ দিন পাইনি","This file does not have the 31 days of December 2026"],["সবাই দিয়েছেন, রিপোর্ট বসের কাছে গেছে","Everyone has submitted. The report is with Boss"],["আজ আপনি ছুটিতে, তাই লোকেশন লাগবে না।","You are on leave today, so no location is needed."],["ফাইলটা পড়া যায়নি, আবার চেষ্টা করুন","Could not read the file, please try again"],["না বদলালে প্রতিদিন এই সাজটাই থাকবে।","This look stays every day until you change it."],["এই তারিখে আপনার ছুটি আগেই বসানো আছে","You already have leave on these dates"],["এই তারিখে আপনি নিজেই অন্যের রিলিভার","You are someone's reliever on these dates"],["আপনাকে হোয়াটসঅ্যাপে দেওয়া হয়েছে","Sent to you on WhatsApp"],["কয়টা এজেন্ট, পূর্ণ সংখ্যায় লিখুন","Enter the number of agents as a whole number"],["হাউজ আর পুল কার, দুটোই বাছাই করুন","Choose both the house and the pool car"],["সবাই দেবেন, একজন কম্পাইল করবেন","Everyone sends, one person compiles"],["আগের তারিখে ছুটি বসানো যায় না","Leave cannot start in the past"],["নিচের লেখাটা চেপে ধরে কপি করুন","Press and hold the text below to copy"],["WB আর CASH-এ সঠিক সংখ্যা বসান","Enter valid numbers for WB and CASH"],["ফেরার সময় (ফাঁকা রাখলে এখন)","Return time (blank = now)"],["ছুটির দিন, তারিখটা দেখে নিন","is a weekend, please check the date"],["হোয়াটসঅ্যাপে দেওয়া হয়েছে","Marked as sent on WhatsApp"],["আপনাকে মেইলে দেওয়া হয়েছে","Sent to you by mail"],["সবার লিস্টে কাজটা চলে গেছে","The task is on everyone's list"],["-এর লিস্টে কাজটা ফিরে গেছে",": the task is back on the list"],["কয়টা এজেন্ট ভিজিট করলেন","Agents visited"],["ছুটি বসান, মেইল লিখে দাও","Set leave and write the mail"],["১০টা হাউজের ৩১ দিন বসেছে","31 days loaded for 10 houses"],["সবার অংশের তারিখটা দেখুন","Check the date for each part"],["সব ঘরে সঠিক সংখ্যা বসান","Enter a valid number in every box"],["ইনভেস্টমেন্ট জমা হয়েছে","Investment submitted"],["বস দেখছেন আপনি মার্কেটে","Boss can see you are in the market"],["ফেরার খবর জানানো হয়েছে","Your return is shared"],["তারিখ শুক্র-শনিবার হলে","If the date falls on Fri or Sat"],["কারণটা ইংরেজিতে লিখুন","Write the reason in English"],["এখন নকল প্রজেকশন চলছে","Sample projection in use"],["আজকের এরিয়া প্রজেকশন","Area projection today"],["প্রতি মাসের বাঁধা কাজ","Fixed monthly tasks"],["এজেন্টের সমস্যা দেখা","Solving agent issues"],["OneDrive-এর জন্য কপি","Copy for OneDrive"],["সবার অংশের শেষ তারিখ","Deadline for each part"],["লোকেশন জানানো হয়েছে","Location shared"],["মার্কেট থেকে ফিরলাম","I am back from the market"],["মাসের প্রজেকশন ফাইল","Monthly projection file"],["বসের কাছে শেষ তারিখ","Deadline to Boss"],[" নিজেই তখন On leave"," is on leave then"],["মেইলে দেওয়া হয়েছে","Marked as sent by mail"],["এই হাউজগুলো পাইনি: ","Houses not found: "],["নাম-পদবি ছাড়া কপি","Copy without signature"],["নিজের অংশ দিয়েছেন","Parts received"],["নতুন সংখ্যাটা বসান","Enter the new number"],["আপনি এখন মার্কেটে","You are in the market now"],["ক্যারেক্টার সাজান","Style your character"],["১০টা হাউজই এসেছে।","All 10 houses are in."],["শেষ তারিখটা দেখুন","Check the deadline"],["ছুটিতে, রিলিভার ","On leave, reliever "],["মিলিয়ে জমা দিন।","check it, then submit."],["এখানে পেস্ট করুন","Paste here"],["নমুনা মেসেজ আনুন","Use a sample message"],["নতুন এজেন্ট দেখা","Finding new agents"],["ইনভেস্টমেন্ট কপি","Copy investment"],["কম্পাইল কে করবেন","Who compiles"],["আগের বৃহস্পতিবার","Previous Thursday"],["তারিখ দুটো দেখুন","Check the two dates"],["নিজেই তখন ছুটিতে","is on leave then"],["মেসেজ থেকে বসান","Fill from message"],["আজ কোথায় আছেন?","Where are you today?"],["মার্কেটে যাচ্ছি","I am going to the market"],["এখনও জবাব দেননি","No reply yet"],["শুধু একজন করবেন","Only one person"],["এচিভমেন্ট বসান","Enter achievement"],["আজকের প্রজেকশন","Today's projection"],["প্রজেকশন বদলান","Change projection"],["DSO-র কাজ দেখা","Checking DSO work"],["লোকেশন জানাননি","Location not shared"],["মেইলের Subject","Mail subject"],["রিলিভার Choose","Choose a reliever"],["ডেমো শুরু থেকে","Demo restarted"],["প্রজেকশন বসেছে","Projection loaded"],["তিন দিনে এচিভ","3-day ach"],["নতুন প্রজেকশন","New projection"],["মার্কেট ভিজিট","Market visit"],["কপি করার লেখা","Text to copy"],["আজ সকালের ছবি","This morning"],["মাসের টার্গেট","Monthly target"],["Subject লিখুন","Write a subject"],["ফাইল পড়ছি...","Reading the file..."],["আবার জমা দিন","Submit again"],["হাউজের মেসেজ","House message"],["আজ কী পরেছেন","What are you wearing today"],["প্রজেকশন কপি","Copy projection"],["Excel ফাইল (","Excel file ("],["কাজের অবস্থা","Task status"],["নতুন কাজ দিন","Give a new task"],["কয়টার মধ্যে","By what time"],["কারণটা লিখুন","Write the reason"],["ইনভেস্টমেন্ট","Investment"],["পুল কার আছে","pool car: yes"],["পুল কার নেই","pool car: no"],["জানিয়ে দিন","Share"],["কোন মার্কেট","Which market"],["কেন যাচ্ছেন","Why"],["Subject কপি","Copy subject"],["পরের রবিবার","Next Sunday"],["তারিখ পাইনি","No date found"],["ক্যারেক্টার","Character"],[" ডিসেম্বর\""," December\""],[" ডিসেম্বর<"," December<"],["কোন এরিয়া","Which area"],["ক্যাম্পেইন","Campaign"],["বাছাই করুন","Choose"],["ছুটি বাতিল","Leave cancelled"],["কাপড়ের রং","Clothes colour"],["সাইড সিঁথি","Side part"],["সেভ হয়েছে","Saved"],["দায়িত্ব: ","Owner: "],["এখনও আসেনি","Not received yet"],["কারা করবেন","Who does it"],["প্রতি মাসে","Every month"],["কপি হয়েছে","Copied"],["জমা হয়েছে","Submitted"],["কোন হাউজে","Which house"],["প্রথম দিন","First day"],["নিজে লিখব","Write my own"],["গায়ের রং","Skin colour"],["কে কোথায়","Who is where"],["কম্পাইল: ","Compiled by: "],["কাজটা দিন","Give the task"],["মেইল তৈরি","Mail is ready"],["ছুটি নিন","Take leave"],["মেইল কপি","Copy mail"],["চুলের রং","Hair colour"],["টি-শার্ট","T-shirt"],["পাঞ্জাবি","Panjabi"],["সেভ করুন","Save"],["কে করবেন","Who"],["আর্জেন্ট","Urgent"],["প্রজেকশন","Projection"],["মার্কেটে","In market"],["সানগ্লাস","Sunglasses"],["দিয়েছেন","given"],["জানাননি","Not told"],[" ডিসে, "," Dec, "],["প্রজে. ","Proj. "],["জমা দিন","Submit"],["জমা আছে","Submitted"],["পুল কার","Pool car"],["শেষ দিন","Last day"],["দেখেছেন","Seen"],["এক নজরে","Overview"],["কাজ দিন","Give task"],["মার্কেট","Market"],["রিলিভার","Reliever"],["প্যান্ট","Trousers"],["কোঁকড়া","Curly"],["ছুটিতে","On leave"],["দেখেছি","Mark as seen"],["লোকেশন","Location"],["মোবাইল","Mobile"],[" কোটি"," Cr"],["কতবার","How often"],["একবার","Once"],["টু-ডু","To-do"],["জিন্স","Jeans"],["শার্ট","Shirt"],["দাড়ি","Beard"],["ইমেইল","Email"],["বদলান","Change"],["তারিখ","Date"],["জমা ","In "],["কালো","Black"],["খাকি","Khaki"],["চশমা","Glasses"],["পোলো","Polo"],["গোঁফ","Moustache"],["কারণ","Reason"],["হাউজ","House"],["রিপোর্ট","Reports"],["ছুটি","Leave"],["মেইল","Mail"],["রাজি","Agreed"],["বাকি","pending"],["অন্য","Other"],["ছোট","Short"],["টাক","Bald"],["চুল","Hair"],["আছে","Yes"],["নেই","No"],["।","."]];
+const X=t=>{if(!EN())return t;t=String(t);XP.forEach(([a,b])=>t=t.replace(a,b));XD.forEach(([a,b])=>t=t.split(a).join(b));return en(t.replace(/ থেকে /g,' to ').replace(/বস(?![\u0980-\u09ff])/g,'Boss'))};
+let tt;const toast=m=>{$('toast').textContent=X(m);$('toast').classList.add('on');clearTimeout(tt);tt=setTimeout(()=>$('toast').classList.remove('on'),2600)};
+
+const onLv=(i,day=DAY)=>S.lv.find(l=>l.i==i&&l.a<=day&&l.b>=day);
+const houses=i=>T[i].h.concat(...S.lv.filter(l=>l.r==i&&l.a<=DAY&&l.b>=DAY).map(l=>T[l.i].h));
+const out=i=>S.vis[i].find(v=>!v.i);
+const agents=i=>sum(S.vis[i].map(v=>v.n||0));
+function man(c,o={}){const sk=SK[c.sk],hr=HC[c.hc],t=TC[c.tc],b=BC[c.bt],lg=c.tp==1||c.tp==3,dk='#00000022',len=c.tp==3?-20:-32,st=c.tc==0?'#c8b9c3':'#ffffffaa';
+let s='<ellipse cy="1" rx="19" ry="4" fill="#0003"/>';
+s+=`<path d="M-11 -36h22l1 34h-9l-3 -24l-3 24h-9z" fill="${b}"/><path d="M-14 0q0 -5 6 -5h5v5zM14 0q0 -5 -6 -5h-5v5z" fill="#1d1517"/>`;
+s+=`<path d="M-14 -62q-8 2 -9 12l-1 ${lg?18:8}h7l2 -14zM14 -62q8 2 9 12l1 ${lg?18:8}h-7l-2 -14z" fill="${t}"/>`;
+s+=lg?`<circle cx="-20.500" cy="-30" r="3.600" fill="${sk}"/><circle cx="20.500" cy="-30" r="3.600" fill="${sk}"/>`:`<path d="M-24 -42h7l-1 12a3 3 0 0 1 -6 0zM24 -42h-7l1 12a3 3 0 0 0 6 0z" fill="${sk}"/>`;
+s+=`<path d="M-15 -62q15 -6 30 0l1 ${len+62}q-16 4 -32 0z" fill="${t}"/><path d="M6 -64l9 2l1 ${len+62}l-7 1.500z" fill="${dk}"/>`;
+s+=`<rect x="-4.500" y="-70" width="9" height="9" rx="3" fill="${sk}"/><path d="M-4.500 -66q4.500 4 9 0v2q-4.500 4 -9 0z" fill="#0002"/>`;
+if(c.tp==0)s+=`<path d="M-7 -65l7 6l7 -6l2 4l-7 6l-2 -3l-2 3l-7 -6z" fill="${st}"/><path d="M0 -57v7" stroke="${st}" stroke-width="1.500"/>`;
+if(c.tp==1)s+=`<path d="M-7 -65l7 6l7 -6l1 5l-6 4l-2 -4l-2 4l-6 -4z" fill="${st}"/><path d="M0 -58v25" stroke="${st}" stroke-width="1.300"/><rect x="4" y="-54" width="7" height="6" fill="none" stroke="${st}"/>`;
+if(c.tp==2)s+=`<path d="M-6 -64q6 6 12 0" fill="none" stroke="${st}" stroke-width="2"/><path d="M-15.500 -48h31v5h-31z" fill="${st}"/>`;
+if(c.tp==3)s+=`<path d="M-5 -65h10v3h-10z" fill="${st}"/><path d="M0 -62v18" stroke="${st}" stroke-width="2.500"/>`;
+s+=`<circle cx="-13" cy="-81" r="3" fill="${sk}"/><circle cx="13" cy="-81" r="3" fill="${sk}"/><path d="M-13 -84q0 -13 13 -13t13 13q0 17 -13 17t-13 -17z" fill="${sk}"/>`;
+if(c.be==2)s+=`<path d="M-13 -83q1 19 13 19t13 -19q-3 8 -7 8q-6 -3 -12 0q-4 0 -7 -8z" fill="${hr}"/>`;
+if(c.be>0)s+=`<path d="M-6 -75.500q6 -4 12 0q-6 1 -12 0z" fill="${hr}"/>`;
+s+=`<path d="M-3.500 -72q3.500 3 7 0" fill="none" stroke="${c.be==2?'#fff':'#5a2a20'}" stroke-width="1.500" stroke-linecap="round"/>`;
+s+=['M-14 -84q-1 -16 14 -16t14 16q-4 -8 -8 -8q-8 2 -14 -1q-4 3 -6 9z','M-14 -83q-2 -14 6 -17q14 -6 20 3q4 6 2 14q-3 -9 -9 -10q-9 2 -14 1q-3 3 -5 9z','M-14 -84q-4 -8 1 -11q0 -6 7 -5q5 -5 10 0q7 -1 8 5q5 3 2 11q-3 -7 -7 -7q-7 3 -14 0q-4 1 -7 7z','M-14 -82q-1 -9 3 -12q-1 8 1 9zM14 -82q1 -9 -3 -12q1 8 -1 9zM-9 -95q9 -5 18 0q-9 -2 -18 0z'].map((d,k)=>k==c.hs?`<path d="${d}" fill="${hr}"/>`:'').join('');
+s+=c.gl==2?'<path d="M-10 -85h9v3a4.500 4.500 0 0 1 -9 0zM1 -85h9v3a4.500 4.500 0 0 1 -9 0zM-1 -84h2" fill="#1d1517" stroke="#1d1517"/>':'<circle cx="-5" cy="-82" r="1.700" fill="#1d1517"/><circle cx="5" cy="-82" r="1.700" fill="#1d1517"/>';
+if(c.gl==1)s+='<g fill="none" stroke="#1d1517" stroke-width="1.300"><circle cx="-5" cy="-82" r="4.200"/><circle cx="5" cy="-82" r="4.200"/><path d="M-.8 -82h1.600"/></g>';
+return s}
+const face=c=>`<svg viewBox="-20 -102 40 40" aria-hidden="true">${man(c)}</svg>`;
+
+const CX=i=>36+72*i;
+function scene0(){let s=`<rect x="-600" y="-300" width="1600" height="500" fill="var(--wall)"/><path d="M-600 148h1600v52H-600z" fill="var(--wall2)"/><rect x="-600" y="200" width="1600" height="52" fill="var(--floor)"/><path d="M0 218h360M0 236h360M60 200v18M200 200v18M120 218v18M290 218v18" stroke="#0002"/>`;
+s+=`<rect x="14" y="18" width="92" height="74" rx="4" fill="#fff"/><rect x="19" y="23" width="82" height="64" fill="var(--sky)"/><circle cx="78" cy="58" r="13" fill="var(--yl)"/><path d="M19 74q16 -16 34 -4t48 -3v20h-82z" fill="#0f8a73"/><path d="M60 23v64M19 55h82" stroke="#fff" stroke-width="3"/>`;
+s+=`<circle cx="312" cy="48" r="22" fill="#fff" stroke="#2b0d22" stroke-width="4"/><path d="M312 48l-4 -9M312 48l-13 -8" stroke="#2b0d22" stroke-width="3" stroke-linecap="round"/><path d="M256 92q-12 -14 -8 -28q8 8 8 28q0 -26 12 -32q2 20 -12 32z" fill="#0f8a73"/><path d="M247 92h18l-3 18h-12z" fill="#fff"/><path d="M238 110h36v4h-36z" fill="#8a4a2a"/>`;
+s+=`<rect x="-600" y="252" width="1600" height="600" fill="var(--road)"/><rect x="-600" y="252" width="1600" height="8" fill="#fff5"/><path d="M-600 384h1600v20H-600z" fill="#0003"/>`;
+s+='<g id="slots"></g><g id="chs"></g>';
+s+=`<path d="M122 108h116l6 34h-128z" fill="#8a4a2a"/><path d="M118 102h124v8h-124z" fill="#b5673c"/><rect id="lbg" x="142" y="116" width="76" height="19" rx="4" fill="var(--yl)"/><text id="bl" x="180" y="130" fill="#2b0d22"></text><g id="pap"></g>`;
+s+=T.slice(0,5).map((t,i)=>`<path d="M${CX(i)-34} 210h68v5h-68z" fill="#b5673c"/><path d="M${CX(i)-32} 215h64v25h-64z" fill="#8a4a2a"/><text x="${CX(i)}" y="232" fill="#fff" style="font-size:11.5px">${t.s}</text><g id="dk${i}"></g>`).join('');
+$('sc').innerHTML=s;
+$('chs').innerHTML=T.map((t,i)=>`<g class="ch" id="c${i}"></g>`).join('')}
+function slot(i){const x=CX(i),l=S.loc[i];let s='',n='';
+if(onLv(i)){n='ছুটিতে';s=`<path d="M${x-34} 372q34 -14 68 0v8h-68z" fill="#f3d58c"/><path d="M${x-34} 372q20 -8 34 0t34 0v-6h-68z" fill="#5cc3e8"/><path d="M${x+14} 376v-68" stroke="#fff" stroke-width="3"/><path d="M${x-14} 312q28 -34 56 0q-28 -9 -56 0z" fill="var(--yl)"/>`}
+else if(out(i)){n='মার্কেটে';s=`<rect x="${x-31}" y="322" width="62" height="56" fill="#f7e3c5"/><path d="M${x-31} 350h62v28h-62z" fill="#b5673c"/>`+[0,1,2,3].map(k=>`<path d="M${x-35+k*17.5} 304h17.500v16a8.750 8.750 0 0 1 -17.500 0z" fill="${k%2?'#fff':'#e8433f'}"/>`).join('')+`<circle cx="${x+13}" cy="347" r="5" fill="#ffc93c"/><circle cx="${x+22}" cy="347" r="5" fill="#0f8a73"/>`}
+else if(l){n=HS[l.h];s=`<rect x="${x-30}" y="312" width="60" height="66" fill="#fff3f7"/><path d="M${x+14} 312h16v66h-16z" fill="#0001"/><path d="M${x-35} 312l8 -18h54l8 18z" fill="#c9155a"/><rect x="${x-24}" y="321" width="14" height="13" fill="#7cc8ee"/><rect x="${x+8}" y="321" width="14" height="13" fill="#7cc8ee"/><rect x="${x+4}" y="345" width="18" height="33" fill="#8a4a2a"/>`+(l.car?`<path d="M${x+2} 366l5 -10h15l7 10z" fill="#bfe6ff"/><rect x="${x-2}" y="365" width="36" height="13" rx="4" fill="var(--yl)"/><circle cx="${x+6}" cy="379" r="4.500" fill="#1d1517"/><circle cx="${x+26}" cy="379" r="4.500" fill="#1d1517"/>`:'')}
+else{n='জানাননি';s=`<path d="M${x-2} 378v-24h4v24z" fill="#8a4a2a"/><circle cx="${x}" cy="340" r="18" fill="#0f8a73"/><circle cx="${x+6}" cy="335" r="9" fill="#fff2"/>`}
+return s+`<text x="${x}" y="399" fill="#fff">${n}</text>`}
+function draw(){$('slots').innerHTML=X([0,1,2,3,4].map(slot).join(''));
+T.forEach((t,i)=>{const g=$('c'+i);g.innerHTML='<g transform="scale(.8)">'+man(S.ch[i])+'</g>';
+const st=i<5&&(onLv(i)||out(i)||S.loc[i]);
+const [x,y]=i==5?[180,130]:st?[CX(i)-14,380]:[CX(i),236];g.style.transform=`translate(${x}px,${y}px)`});
+T.slice(0,5).forEach((t,i)=>{$('dk'+i).innerHTML=S.sub[i]?`<path d="M${CX(i)+12} 200h14v10h-14z" fill="#fff"/><path d="M${CX(i)+14} 203h10M${CX(i)+14} 206h7" stroke="#8a8a9a"/>`:''});
+const n=sum(S.sub);$('bl').textContent=X('জমা '+bn(n)+'/৫');$('pap').innerHTML=Array.from({length:n},(_,k)=>`<rect x="${206+k%2}" y="${98-k*4}" width="24" height="3.500" fill="#fff" stroke="#8a8a9a" stroke-width=".5"/>`).join('');
+$('who').innerHTML=T.map((t,i)=>`<button data-a="who" data-v="${i}" aria-pressed="${S.me==i}" title="${t.n}">${face(S.ch[i])}${X(t.b)}</button>`).join('')}
+
+const V=(id,d='')=>esc(S.d[id]??d),R=(id,d='')=>S.d[id]??d;
+const inp=(id,l,d='',x='')=>`<div class="f"><label for="${id}">${l}</label><input id="${id}" value="${V(id,d)}" ${x} autocomplete="off"></div>`;
+const sel=(id,l,o,d)=>`<div class="f"><label for="${id}">${l}</label><select id="${id}">${o.map(([v,t])=>`<option value="${esc(v)}"${String(R(id,d))==String(v)?' selected':''}>${esc0(t)}</option>`).join('')}</select></div>`;
+const row=(a,b,id='')=>`<div class="row"><span>${a}</span><span${id?` id="${id}"`:''}>${b}</span></div>`;
+const TABS=[['todo','টু-ডু'],['proj','প্রজেকশন'],['inv','ইনভেস্টমেন্ট'],['loc','লোকেশন'],['mkt','মার্কেট'],['leave','ছুটি'],['rep','রিপোর্ট'],['char','ক্যারেক্টার'],['copy','OneDrive']],BT=[['over','এক নজরে'],['give','কাজ দিন'],['rep','রিপোর্ট'],['char','ক্যারেক্টার'],['copy','OneDrive']];
+const WY=['নতুন এজেন্ট দেখা','এজেন্টের সমস্যা দেখা','DSO-র কাজ দেখা','ক্যাম্পেইন','অন্য'],wy=x=>WY.includes(x)?x:esc(x);
+const via=v=>v=='mail'?'মেইলে':'হোয়াটসঅ্যাপে';
+
+const mine=k=>k.c==S.me?'c':k.all?'p':null;
+const box=on=>`<svg viewBox="0 0 28 28" aria-hidden="true"><circle cx="14" cy="14" r="12" fill="${on?'#0b6b57':'none'}" stroke="${on?'#0b6b57':'var(--mut)'}" stroke-width="2.5"/>${on?'<path d="M8.500 14.500l4 4l7.500 -9" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>':''}</svg>`;
+const rel=d=>d<DAY?L('সময় পেরিয়ে গেছে','Overdue'):d==DAY?L('আজ','Today'):d==add(DAY,1)?L('কাল','Tomorrow'):d==add(DAY,2)?L('পরশু','Day after tomorrow'):bd(d);
+function item(k){const i=S.me,w=mine(k),dt=w=='c'?k.fin:k.part,v=w=='c'?k.cd:k.dn[i],on=!!v,op=S.op==k.id&&!on,ot=[0,1,2,3,4].filter(j=>j!=k.c),n=ot.filter(j=>k.dn[j]).length;
+const to=w=='c'?L('বসকে দিন','Send to Boss'):L(T[k.c].s+'-কে দিন','Send to '+T[k.c].s);
+let s=`<div class="li${on?' dn':''}"><button class="tk" data-a="${on?'undo':'op'}" data-k="${k.id}" aria-label="${esc0(k.t)}: ${on?L('টিক তুলে দিন','remove tick'):L('টিক দিন','tick')}">${box(on)}</button><div><b>${esc(k.t)}${k.urg&&!on?`<span class="tag">${L('আর্জেন্ট','Urgent')}</span>`:''}</b><div class="s">${on?L(via(v)+' দিয়েছেন','Sent by '+(v=='mail'?'mail':'WhatsApp')):to+', '+rel(dt)+(k.tm&&dt>=DAY?' '+L(tb(k.tm)+'-এর মধ্যে','by '+tb(k.tm)):'')}</div>`;
+if(op)s+=`<div style="margin-top:8px"><b style="font-size:15px">${L('কোথায় দিয়েছেন?','How did you send it?')}</b><div class="bs"><button class="b2" data-a="done" data-k="${k.id}" data-v="mail">${L('মেইলে','Mail')}</button><button class="b2" data-a="done" data-k="${k.id}" data-v="wa">${L('হোয়াটসঅ্যাপে','WhatsApp')}</button></div></div>`;
+if(w=='c'&&k.all&&!on)s+=`<details data-id="${k.id}"${S.det==k.id?' open':''}><summary>${L(`${bn(4)} জনের ${bn(n)} জন আপনাকে দিয়েছেন`,`${n} of 4 have sent you theirs`)}</summary>${ot.map(j=>`<div class="row"><span>${T[j].s}</span><span>${k.dn[j]?`<span class="ok">${L(via(k.dn[j]),k.dn[j]=='mail'?'Mail':'WhatsApp')}</span> <button class="b2" data-a="no" data-k="${k.id}" data-v="${j}">${L('পাইনি','Not received')}</button>`:`<span class="bad">${L('বাকি','Pending')}</span>`}</span></div>`).join('')}</details>`;
+return s+'</div></div>'}
+const PN={
+todo(i){const st=[[houses(i).every(done),'proj',L('গতকালের এচিভ বসান','Enter achievement')],[houses(i).every(h=>S.inv[h]),'inv',L('ইনভেস্টমেন্ট দিন','Enter investment')],[S.loc[i]||onLv(i),'loc',L('লোকেশন জানান','Share location')]];
+const my=S.tk.filter(mine).map(k=>[k,mine(k)=='c'?k.fin:k.part,mine(k)=='c'?k.cd:k.dn[i]]).sort((a,b)=>b[0].urg-a[0].urg||(a[1]<b[1]?-1:a[1]>b[1]?1:0));
+const G=[[],[],[],[]],dn=[];my.forEach(([k,d,v])=>v?dn.push(k):G[d<=DAY||k.urg?0:d==add(DAY,1)?1:d==add(DAY,2)?2:3].push(k));
+const dt=dn.filter(k=>(mine(k)=='c'?k.fin:k.part)<=DAY||k.urg),all=st.length+G[0].length+dt.length,fin=st.filter(x=>x[0]).length+dt.length;
+if(wk())st.length=0;let s=`<h2>${L('আজকের কাজ','Today')}</h2><p style="margin:0">${fin==all?`<span class="ok">${L('আজকের সব কাজ শেষ!','All done for today!')}</span>`:L(`${bn(all)}টার মধ্যে ${bn(fin)}টা শেষ। কাজ হয়ে গেলে গোল ঘরে চাপ দিন।`,`${fin} of ${all} done. Tap the circle when a job is finished.`)}</p><div class="bar"><i style="width:${all?fin/all*100:100}%"></i></div>`;
+s+=S.lv.map((l,n)=>l.r==i&&!l.ok?`<div class="box"><b>${L(T[l.i].s+' আপনাকে রিলিভার করেছেন',T[l.i].s+' chose you as reliever')}</b><p class="s">${l.a==l.b?bd(l.a):bd(l.a)+' - '+bd(l.b)}</p><button class="b2" data-a="agree" data-v="${n}">${L('রাজি আছি','I agree')}</button></div>`:'').join('');
+if(wk())s+=`<p class="s">${L('আজ ছুটির দিন। চাইলে এচিভ দিয়ে রাখতে পারেন, না দিলে রবিবারে একসাথে।','It is a weekend. You can enter achievement now, or all together on Sunday.')}</p>`;if(st.length+G[0].length)s+=`<div class="box">${st.map(([on,t,l])=>`<div class="li${on?' dn':''}"><button class="tk" data-a="tab" data-v="${t}" aria-label="${l}">${box(on)}</button><div><b>${l}</b>${on?`<div class="s">${L('হয়ে গেছে','Done')}</div>`:`<div class="bs"><button class="b2" data-a="tab" data-v="${t}">${L('খুলুন','Open')}</button></div>`}</div></div>`).join('')}${G[0].map(item).join('')}</div>`;
+[[L('কাল','Tomorrow'),G[1]],[L('পরশু','Day after tomorrow'),G[2]]].forEach(([t,a])=>{s+=`<h3 class="gh">${t}</h3>`+(a.length?`<div class="box">${a.map(item).join('')}</div>`:`<p class="s">${L('কোনো কাজ নেই','Nothing due')}</p>`)});
+if(G[3].length)s+=`<details data-id="later"${S.det=='later'?' open':''}><summary>${L(`পরের কাজ (${bn(G[3].length)}টা)`,`Later (${G[3].length})`)}</summary><div class="box">${G[3].map(item).join('')}</div></details>`;
+if(dn.length)s+=`<details data-id="dn"${S.det=='dn'?' open':''}><summary>${L(`শেষ হয়েছে (${bn(dn.length)}টা)`,`Finished (${dn.length})`)}</summary><div class="box">${dn.map(item).join('')}</div></details>`;
+return s},
+loc(i){if(onLv(i))return '<h2>লোকেশন</h2><p>আজ আপনি ছুটিতে, তাই লোকেশন লাগবে না।</p>';const l=S.loc[i]||{},h=S.d.lh??l.h,c=S.d.lc??l.car;
+return `<h2>আজ কোথায় আছেন?</h2><div class="box"><div class="lb">কোন হাউজে</div><div class="pick">${houses(i).map(x=>`<button data-a="set" data-k="lh" data-v="${x}" aria-pressed="${h===x}">${esc(H[x])}</button>`).join('')}</div><div class="lb" style="margin-top:14px">পুল কার</div><div class="pick"><button data-a="set" data-k="lc" data-v="1" aria-pressed="${c===1}">আছে</button><button data-a="set" data-k="lc" data-v="0" aria-pressed="${c===0}">নেই</button></div></div><button class="b" data-a="subl">জানিয়ে দিন</button><div class="err" id="el" aria-live="polite"></div>`},
+mkt(i){const o=out(i);let s='<h2>মার্কেট ভিজিট</h2>';
+s+=o?`<div class="box"><h3>আপনি এখন মার্কেটে</h3><p class="s">${tb(o.o)} থেকে${o.mk?', '+esc(o.mk):''}</p><div class="g2">${inp('mn','কয়টা এজেন্ট ভিজিট করলেন','','inputmode="numeric" placeholder="0"')}${inp('mi','ফেরার সময় (ফাঁকা রাখলে এখন)','','type="time"')}</div><button class="b" data-a="back">মার্কেট থেকে ফিরলাম</button><div class="err" id="em" aria-live="polite"></div></div>`
+:`<div class="box"><p class="s">নিচের ঘরগুলো ইচ্ছা হলে পূরণ করবেন, না করলেও চলবে।</p><div class="g2">${inp('ma','কোন এরিয়া')}${inp('mm','কোন মার্কেট')}</div>${sel('mw','কেন যাচ্ছেন',[['',''],...WY.map(x=>[x,x])],'')}<button class="b" data-a="go">মার্কেটে যাচ্ছি</button></div>`;
+const v=S.vis[i].filter(x=>x.i);if(v.length)s+=`<h3 class="gh">আজকের ভিজিট, মোট ${bn(agents(i))}টা এজেন্ট</h3><div class="box">${v.map(x=>row(tb(x.o)+' - '+tb(x.i)+(x.mk||x.ar?'<br><span class="s">'+esc(x.mk||x.ar)+'</span>':''),bn(x.n)+' এজেন্ট')).join('')}</div>`;return s},
+leave(i){let s=`<h2>ছুটি নিন</h2><div class="box"><div class="g2">${inp('la','প্রথম দিন',add(DAY,1),`type="date" min="${DAY}"`)}${inp('lb','শেষ দিন',add(DAY,1),`type="date" min="${DAY}"`)}</div>${sel('lw','কারণ',[['family urgency','Family urgency'],['sickness','Sickness'],['personal reason','Personal reason'],['x','নিজে লিখব']],'family urgency')}${R('lw')=='x'?inp('lx','কারণটা ইংরেজিতে লিখুন'):''}${sel('lr','রিলিভার',[['','বাছাই করুন'],...T.slice(0,5).map((t,j)=>[j,t.n]).filter(x=>x[0]!=i)],'')}<button class="b" data-a="lv">ছুটি বসান, মেইল লিখে দাও</button><div class="err" id="ev" aria-live="polite"></div></div>`;
+S.lv.forEach((l,n)=>{if(l.i!=i)return;const m=mail(l);s+=`<div class="box"><h3>${l.a==l.b?bd(l.a):bd(l.a)+' থেকে '+bd(l.b)}</h3><p class="s">রিলিভার ${T[l.r].s}: ${l.ok?'<span class="ok">রাজি</span>':'<span class="bad">এখনও জবাব দেননি</span>'}</p><div class="lb">Subject</div><pre id="ms${n}">Leave Notification</pre><div class="lb" style="margin-top:10px">মেইল</div><pre id="mb${n}">${esc(m[0]+m[1])}</pre><div class="bs"><button class="b2" data-a="cp" data-v="ms${n}">Subject কপি</button><button class="b2" data-a="cp" data-v="mb${n}">মেইল কপি</button><button class="b2" data-a="cpn" data-v="${n}">নাম-পদবি ছাড়া কপি</button><button class="b2" data-a="unlv" data-v="${n}">ছুটি বাতিল</button></div></div>`});return s},
+char(i){const c=S.ch[i],pk=(k,l,o)=>`<div class="f"><div class="lb">${l}</div><div class="pick">${o.map((x,n)=>`<button data-a="ch" data-k="${k}" data-v="${n}" aria-pressed="${c[k]==n}">${x}</button>`).join('')}</div></div>`,sw=(k,l,o)=>`<div class="f"><div class="lb">${l}</div><div class="pick">${o.map((x,n)=>`<button class="sw" style="background:${x}" data-a="ch" data-k="${k}" data-v="${n}" aria-pressed="${c[k]==n}" aria-label="${l} ${bn(n+1)}"></button>`).join('')}</div></div>`;
+return `<h2>ক্যারেক্টার সাজান</h2><p>না বদলালে প্রতিদিন এই সাজটাই থাকবে।</p><div style="background:var(--wall);border-radius:14px;margin-bottom:14px"><svg viewBox="-60 -108 120 114" style="display:block;width:100%;height:230px" aria-hidden="true">${man(c)}</svg></div>${pk('tp','আজ কী পরেছেন',['পোলো','শার্ট','টি-শার্ট','পাঞ্জাবি'])}${sw('tc','কাপড়ের রং',TC)}${pk('bt','প্যান্ট',['জিন্স','কালো','খাকি'])}${pk('hs','চুল',['ছোট','সাইড সিঁথি','কোঁকড়া','টাক'])}${sw('hc','চুলের রং',HC)}${pk('be','দাড়ি',['নেই','গোঁফ','দাড়ি'])}${pk('gl','চশমা',['নেই','চশমা','সানগ্লাস'])}${sw('sk','গায়ের রং',SK)}<div class="box"><p class="s">ছুটির মেইলে রিলিভারের পাশে এই নম্বর আর ইমেইল বসবে।</p>${inp('cp'+i,'মোবাইল',c.ph,'inputmode="tel"')}${inp('ce'+i,'ইমেইল',c.em,'inputmode="email"')}<button class="b" data-a="con">সেভ করুন</button></div>`},
+rep(){const a=nLoc(),d=H.filter((_,h)=>!done(h)).length;return `<h2>${L('রিপোর্ট','Reports')}</h2><p>${L('সবাই তথ্য দিলেই এগুলো নিজে থেকে তৈরি হয়। যে কেউ বসকে পাঠাতে পারবেন, বস নিজেও দেখতে পাবেন।','These build themselves as people submit. Anyone can send them, and Boss can see them too.')}</p>`+invBox()+msgBox('lm',L('লোকেশন আপডেট','Location update'),locMsg(),a.length?`<span class="bad">${L('লোকেশন বাকি: ','Location pending: ')}</span>${a.map(i=>T[i].s).join(', ')}`:'')+`<div class="box">${bossLoc()}</div>`+msgBox('jm',L('প্রজেকশন বনাম এচিভমেন্ট','Projection against achievement'),projMsg(),d?`<span class="bad">${L(bn(d)+'টা হাউজ বাকি, ওগুলো বাদ দিয়ে হিসাব করা।',d+' houses pending. The figures leave them out.')}</span>`:'')},
+};
+const fdt=()=>{const d=P(DAY);return d.getDate()+' '+ME[d.getMonth()]+', '+d.getFullYear()};
+function locMsg(){const bl=S.bl??'';
+return `Date: ${fdt()}\n*Location Update*\nArea: Tangail\n\n${T[5].m} (AM): ${bl===''?'Not updated':bl=='L'?'Leave':HT[bl]}\n\n`+[1,0,2,4,3].map(i=>`${T[i].m} (${T[i].t.split(' ').map(x=>x[0]).join('')}): ${onLv(i)?'Leave':S.loc[i]?HT[S.loc[i].h]:'Not updated'}`).join('\n')}
+function pic(){const c=document.createElement('canvas'),W=1240,RH=44,HH=112;c.width=W;c.height=HH+RH*11+34;const x=c.getContext('2d'),F='Arial, Helvetica, sans-serif';
+const R=(a,b,w,h,f)=>{x.fillStyle=f;x.fillRect(a,b,w,h)},t=(s,a,b,f,al='center',z=24,w='')=>{x.font=`${w} ${z}px ${F}`;x.fillStyle=f;x.textAlign=al;x.textBaseline='middle';x.fillText(s,a,b)};
+R(0,0,W,c.height,'#fff');const nm=400,cw=84,xs=Array.from({length:10},(_,k)=>nm+k*cw+cw/2);
+R(0,0,nm,HH,'#3b3b3b');R(nm,0,cw*3,54,'#3b3b3b');R(nm,54,cw*3,58,'#e4e4e4');R(nm+cw*3,0,cw*4,54,'#e6136f');R(nm+cw*3,54,cw*4,58,'#fde3ee');R(nm+cw*7,0,cw*3,54,'#f9b9d3');R(nm+cw*7,54,cw*3,58,'#f3f3f3');
+t('DH Name',18,HH/2,'#fff','left',24,'bold');t('Requirement',nm+cw*1.5,27,'#fff','center',22,'bold');t(WD_EN[P(DAY).getDay()]+', '+ME[P(DAY).getMonth()]+' '+P(DAY).getDate()+', '+P(DAY).getFullYear(),nm+cw*5,27,'#fff','center',20,'bold');t('Percentage',nm+cw*8.5,27,'#7a0c42','center',22,'bold');
+['WB','CASH','TOTAL','WB','CASH','BANK','TOTAL','WB %','CASH %','TOTAL %'].forEach((h,k)=>t(h,xs[k],83,k<3?'#333':k<7?'#7a0c42':'#444','center',k>7?17:19,'bold'));
+const A=[0,0,0,0,0,0,0];H.forEach((n,h)=>{const y=HH+h*RH,q=REQ[h],v=S.inv[h],m=y+RH/2,g=[q?.[0],q?.[1],q?q[0]+q[1]:null,v?.w,v?.c,v?.b,v?v.w+v.c+v.b:null];if(h%2)R(0,y,W,RH,'#fafafa');R(nm+cw*7,y,cw*3,RH,'#fef5f9');g.forEach((z,k)=>A[k]+=z||0);
+t(n,18,m,'#222','left',21);g.forEach((z,k)=>t(z==null?'-':k==5&&!z?'':f2(z),xs[k],m,[0,1,3,4,5].includes(k)?'#1a1ad6':'#222','center',22,k==6?'bold':''));
+if(v&&q){const pq=[v.w/q[0],v.c/q[1],g[6]/g[2]].map(z=>Math.round(z*100));if(pq[2]<100)R(nm+cw*9,y,cw,RH,'#ffc4cc');pq.forEach((z,k)=>t(z+'%',xs[7+k],m,k==2&&z<100?'#a30d1c':'#222'))}R(0,y+RH-1,W,1,'#dcdcdc')});
+const y=HH+RH*10,I2=H.map((_,h)=>h).filter(h=>S.inv[h]&&REQ[h]),rq=[0,1].map(k=>sum(I2.map(h=>REQ[h][k])));R(0,y,W,RH,'#fde3ee');R(0,y,W,3,'#e6136f');R(0,y+RH-3,W,3,'#e6136f');t('Area Total',nm-16,y+RH/2,'#222','right',22,'bold');A.forEach((z,k)=>t(f2(z),xs[k],y+RH/2,'#222','center',21,'bold'));
+const Q=k=>sum(I2.map(h=>S.inv[h][k])),got=H.filter((_,h)=>S.inv[h]).length;if(I2.length)[Q('w')/rq[0],Q('c')/rq[1],(Q('w')+Q('c')+Q('b'))/(rq[0]+rq[1])].forEach((z,k)=>t(Math.round(z*100)+'%',xs[7+k],y+RH/2,'#222','center',22,'bold'));R(nm+cw*3-2,0,3,HH+RH*11,'#8a8a8a');
+t('Daily Investment of Tangail Area, in crore',18,c.height-17,'#7a0c42','left',18,'bold');t(got<10?`${10-got} houses pending, % covers ${I2.length} received`:'',W/2+120,c.height-17,'#a30d1c','center',18,'bold');return c}
+const WD_EN=['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'];
+let pcv=null;
+function invBox(){const m=HS.filter((_,h)=>!S.inv[h]);return `<div class="box"><h3>${L('ইনভেস্টমেন্টের ছবি','Investment picture')}</h3><p class="s" style="margin:4px 0 0">${m.length?`<span class="bad">${L(bn(m.length)+'টা হাউজ বাকি: ',m.length+' houses pending: ')}</span>${m.join(', ')}`:`<span class="ok">${L('১০টা হাউজই এসেছে, পাঠানোর জন্য তৈরি।','All 10 houses are in. Ready to send.')}</span>`}</p><div class="pic"><img id="ri" alt="${L('ইনভেস্টমেন্টের টেবিল','Investment table')}"></div><div class="bs"><button class="b" data-a="svp" id="svp">${L('ছবি সেভ করুন','Save picture')}</button><button class="b2" data-a="cpp">${L('ছবি কপি করুন','Copy picture')}</button></div><p class="s" style="margin:10px 0 0">${L('পুরোটা দেখতে ছবিটা পাশে টানুন। ফোনে চেপে ধরলে সরাসরি শেয়ার বা সেভ করা যায়। পিসিতে কপি করে WhatsApp Web-এ পেস্ট করুন।','Swipe sideways to see it all. On a phone, press and hold the picture to share or save it. On a PC, copy it and paste into WhatsApp Web.')}</p></div>`}
+const msgBox=(id,t,m,n)=>`<div class="box"><h3>${t}</h3>${n?`<p class="s" style="margin:4px 0 8px">${n}</p>`:''}${m?`<pre id="${id}">${esc(m)}</pre><div class="bs"><a class="b wa" target="_blank" rel="noopener" href="https://wa.me/?text=${encodeURIComponent(m)}">${L('হোয়াটসঅ্যাপে পাঠান','Send on WhatsApp')}</a><button class="b2" data-a="cp" data-v="${id}">${L('কপি করুন','Copy')}</button></div>`:`<p class="s">${L('এখনও কেউ এচিভমেন্ট দেননি','No achievement submitted yet')}</p>`}</div>`;
+const nLoc=()=>[0,1,2,3,4].filter(i=>!S.loc[i]&&!onLv(i));
+const bossLoc=()=>sel('bsl',L('বস আজ কোথায়','Where Boss is today'),[['',L('জানাননি','Not told')],['L',L('ছুটিতে','On leave')],...HT.map((x,h)=>[h,x])],S.bl??'');
+const iRows=()=>H.map((n,h)=>{const v=S.inv[h];return v?[n,f2(v.w),f2(v.c),v.b?f2(v.b):'']:[n,'','','']});
+const tbl=(h,r)=>`<table><thead><tr>${h.map(x=>`<th>${x}</th>`).join('')}</tr></thead><tbody>${r.map(x=>`<tr>${x.map(y=>`<td>${esc(y)}</td>`).join('')}</tr>`).join('')}</tbody></table>`;
+const od=s=>{const d=P(s).getDate(),e=d>10&&d<14?'th':['th','st','nd','rd'][d%10]||'th';return d+e+' '+ME[P(s).getMonth()]};
+function mail(l){const r=T[l.r],c=S.ch[l.r],me=T[l.i],y=s=>P(s).getFullYear();const w=l.a==l.b?`on ${od(l.a)}, ${y(l.a)}`:`from ${od(l.a)}${y(l.a)!=y(l.b)?', '+y(l.a):''} to ${od(l.b)}, ${y(l.b)}`;
+return [`Dear All,\nAssalamu Alaikum.\n\nThis is to inform you that I will be on leave ${w}, due to ${l.w}. During this period, ${r.n} (${r.t}, Distribution & Retail Business, Commercial) will act as my reliever and take over my official responsibilities.${c.ph||c.em?"\n\nReliever's contact:"+(c.ph?'\nMobile: '+c.ph:'')+(c.em?'\nEmail: '+c.em:''):''}\n\nPlease extend your cooperation towards him.`,`\n\nRegards,\n${me.n}\n${me.t}\nDistribution & Retail Business\nCommercial Division`]}
+
+function show(){const b=S.me==5,tb0=b?BT:TABS;if(!tb0.some(t=>t[0]==S.tab))S.tab=tb0[0][0];
+$('tabs').innerHTML=tb0.map(t=>`<button data-a="tab" data-v="${t[0]}" aria-pressed="${S.tab==t[0]}">${X(t[1])}</button>`).join('');
+$('pn').innerHTML=X(PN[S.tab](S.me));live();draw();if($('ri')){pcv=pic();$('ri').src=pcv.toDataURL('image/png')}
+$('h1').textContent=L('টাঙ্গাইল টিম অফিস','Tangail Team Office');$('hd').textContent=bd(DAY)+' '+bn(DAY.slice(0,4));$('tabs').ariaLabel=L('মেনু','Menu');document.documentElement.lang=S.lang||'bn';document.querySelectorAll('#lang button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v==(S.lang||'bn')))}
+function clr(...k){k.forEach(x=>delete S.d[x])}
+async function copy(t){try{await navigator.clipboard.writeText(t);toast('কপি হয়েছে')}catch(e){let b=$('cpbox');if(!b){b=document.createElement('textarea');b.id='cpbox';$('pn').append(b)}b.hidden=false;b.value=t;b.focus();b.select();toast('নিচের লেখাটা চেপে ধরে কপি করুন')}}
+const norm=s=>s.toUpperCase().replace(/[^A-Z0-9]/g,'');
+function parse(t){t=en(t).replace(/\r/g,'');const g=r=>{const m=t.match(new RegExp(r+'[^\\n\\d]*(?:\\n\\s*)?(\\d+\\.?\\d*|\\.\\d+)','i'));return m?+m[1]:null};
+const dl=(t.match(/\bDH\s*(?:name)?\s*[:\-]\s*([^\n]+)/i)||[])[1]||t,nd=norm(dl);let h=-1;H.forEach((n,k)=>{if(nd.includes(norm(n))&&(h<0||norm(n).length>norm(H[h]).length))h=k});
+const dm=t.match(/(\d{1,2})[-\/.](\d{1,2})[-\/.](\d{4})/);
+return {h,date:dm?`${dm[3]}-${dm[2].padStart(2,'0')}-${dm[1].padStart(2,'0')}`:null,w:g('Opening\\s*MA\\s*WB'),c:g('Opening\\s*cash'),b:g('Cash\\s+(?:will\\s+come\\s+)?from\\s+bank'),ds:g('Total\\s*DSO'),dp:g('DSO\\s*Present(?:\\s*Today)?')}}
+
+const A={
+tab(v){S.tab=v;show()},
+svp(){if(!pcv)return;const a=document.createElement('a');a.href=pcv.toDataURL('image/png');a.download='Investment_'+DAY+'.png';document.body.append(a);a.click();a.remove()},
+async cpp(){try{await navigator.clipboard.write([new ClipboardItem({'image/png':new Promise(r=>pcv.toBlob(r))})]);toast(L('ছবি কপি হয়েছে','Picture copied'))}catch(e){toast(L('এখানে কপি হলো না, ছবিটা চেপে ধরে শেয়ার করুন','Copy is not allowed here. Press and hold the picture instead'))}},
+set(v,e){S.d[e.dataset.k]=+v;show()},
+cp(v){copy($(v).textContent)},cpn(v){copy(mail(S.lv[v])[0])},cpt(v){copy((v=='p'?pRows():iRows()).map(r=>r.slice(1).join('\t')).join('\n'))},};
+document.addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(b)A[b.dataset.a](b.dataset.v,b)});
+document.addEventListener('toggle',e=>{const t=e.target;if(t.dataset?.id&&t.isConnected){if(t.open)S.det=t.dataset.id;else if(S.det==t.dataset.id)S.det=null}},true);
+document.addEventListener('input',e=>{const t=e.target;if(!t.id||t.type=='file'||t.id=='cpbox')return;if(!S.d)return;S.d[t.id]=t.type=='checkbox'?t.checked:t.value;live()});
+document.addEventListener('change',e=>{const t=e.target;if(t.id=='xf')return file(t.files[0]);if(t.id=='bsl'){const v=t.value;delete S.d.bsl;put('lo/'+DAY+'/5',v===''?null:{h:v=='L'?'L':+v});return show()}if(['lw','gt','gd','gu','gm'].includes(t.id)){if(t.id=='gd')delete S.d.gp;show();$(t.id)?.focus()}if(t.id=='la'&&$('lb').value<t.value){S.d.lb=t.value;$('lb').value=t.value}});
+// ---------- তারিখ ----------
+const N5=[0,1,2,3,4],ymOf=s=>s.slice(0,7),dn=s=>+s.slice(8),mlen=ym=>new Date(+ym.slice(0,4),+ym.slice(5),0).getDate(),addM=(ym,n)=>I(new Date(+ym.slice(0,4),+ym.slice(5)-1+n,1)).slice(0,7);
+const today=()=>new Intl.DateTimeFormat('en-CA',{timeZone:'Asia/Dhaka',year:'numeric',month:'2-digit',day:'2-digit'}).format(new Date());
+let DAY=today(),LD=add(DAY,-1),MO=ymOf(LD),REQ=[];
+// ---------- সবার তথ্য (DOC) থেকে স্ক্রিনের অবস্থা (S) ----------
+let DOC={},H=[],HS=[],HT=[],T=[];
+const setTeam=t=>{({H,HS,HT,T}=t)};
+const CH0=[{sk:1,hs:1,hc:0,be:1,gl:0,tp:0,tc:1,bt:0},{sk:2,hs:0,hc:0,be:2,gl:1,tp:1,tc:0,bt:1},{sk:0,hs:2,hc:1,be:0,gl:0,tp:2,tc:3,bt:0},{sk:1,hs:0,hc:0,be:0,gl:1,tp:3,tc:4,bt:2},{sk:2,hs:1,hc:0,be:1,gl:2,tp:1,tc:2,bt:1},{sk:1,hs:3,hc:2,be:1,gl:1,tp:1,tc:0,bt:1}];
+let S={me:0,tab:'todo',d:{},lang:'bn'};
+const pj=(h,ym)=>DOC['pj/'+ym+'/'+h],ac=(h,ym)=>DOC['ac/'+ym+'/'+h];
+const pv=(h,s)=>pj(h,ymOf(s))?.p[dn(s)-1]??null,av=(h,s)=>ac(h,ymOf(s))?.a?.[dn(s)]??null;
+const pT=h=>pv(h,DAY),trg=h=>pj(h,MO)?.t??null;
+const mP=h=>sum((pj(h,MO)?.p||[]).slice(0,dn(LD)));
+const mA=h=>{const x=ac(h,MO)||{},b=x.b;return (b?b.v:0)+sum(Object.entries(x.a||{}).filter(([d])=>+d<=dn(LD)&&(!b||+d>b.d)).map(e=>e[1]))};
+// মাসের মাঝখানে প্রথমবার শুরু করলে এখন পর্যন্ত মোট এচিভ একবার চাই
+const fresh=h=>{const x=ac(h,MO);return dn(LD)>5&&!(x&&(x.b||Object.keys(x.a||{}).length))};
+const gaps=(h,ym,to)=>{const x=ac(h,ym)||{},r=[];for(let d=(x.b?x.b.d:0)+1;d<=to;d++)if(x.a?.[d]==null)r.push(ym+'-'+String(d).padStart(2,'0'));return r};
+const miss=h=>{if(fresh(h))return [LD];const pm=addM(MO,-1),px=ac(h,pm),old=dn(LD)<=5&&px?gaps(h,pm,mlen(pm)):[];return old.concat(gaps(h,MO,dn(LD)))};
+const done=h=>!fresh(h)&&!gaps(h,MO,dn(LD)).length&&!!pj(h,MO);
+function build(){
+const all=p=>Object.keys(DOC).filter(k=>k.startsWith(p)&&DOC[k]).sort().map(k=>[k.slice(p.length),DOC[k]]);
+S.ch=CH0.map((c,i)=>({...c,ph:'',em:'',...(DOC['ch/'+i]||{})}));
+REQ=H.map((_,h)=>{const q=DOC['rq/'+h];return q?[q.w,q.c]:null});
+S.inv=H.map((_,h)=>DOC['iv/'+DAY+'/'+h]||null);
+S.lv=all('lv/').map(([id,l])=>({...l,id})).filter(l=>l.b>=DAY);
+S.loc=N5.map(i=>DOC['lo/'+DAY+'/'+i]||null);S.bl=DOC['lo/'+DAY+'/5']?.h??'';
+S.vis=N5.map(i=>DOC['vi/'+DAY+'/'+i]?.v||[]);
+S.sub=N5.map(i=>T[i].h.every(done)?1:0);
+S.rc=all('rc/').map(([id,k])=>({...k,id}));
+const tk=all('tk/').map(([id,k])=>({...k,id}));
+S.rc.forEach(k=>[-1,0,1].forEach(n=>{const ym=addM(ymOf(DAY),n);if(ym<k.from)return;const fin=occ(+ym.slice(0,4),+ym.slice(5)-1,k.day,k.rule);tk.push({...k,id:k.id+'_'+ym,m:1,fin,part:k.all?prevW(fin):null,urg:0})}));
+S.tk=tk.map(k=>{const g={};N5.forEach(i=>{const v=DOC['td/'+k.id+'/'+i];if(v&&i!=k.c)g[i]=v.v});return {...k,dn:g,cd:DOC['td/'+k.id+'/'+k.c]?.v,seen:DOC['ts/'+k.id]?1:0}}).filter(k=>k.cd?k.fin>=add(DAY,-7):k.fin>=add(DAY,-60))}
+const occ=(y,m,d,r)=>{const s=I(new Date(y,m,Math.min(d,new Date(y,m+1,0).getDate())));return we(s)?(r=='prev'?prevW(s):nextW(s)):s};
+const autoP=f=>{if(!f)return DAY;const p=prevW(f);return p<DAY?DAY:p};
+const wk=()=>we(DAY);
+
+// ---------- তালা ----------
+const b64=u=>{let s='';new Uint8Array(u).forEach(x=>s+=String.fromCharCode(x));return btoa(s)},ub=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0)),te=new TextEncoder,td=new TextDecoder;
+let KEY=null;
+const setKey=async raw=>{KEY=await crypto.subtle.importKey('raw',ub(raw),'AES-GCM',false,['encrypt','decrypt'])};
+const derive=async(pass,salt)=>{const k=await crypto.subtle.importKey('raw',te.encode(pass.normalize('NFC').trim()),'PBKDF2',false,['deriveBits']);return b64(await crypto.subtle.deriveBits({name:'PBKDF2',hash:'SHA-256',salt:te.encode(salt),iterations:310000},k,256))};
+const enc=async(k,o)=>{const iv=crypto.getRandomValues(new Uint8Array(12)),c=new Uint8Array(await crypto.subtle.encrypt({name:'AES-GCM',iv,additionalData:te.encode(k)},KEY,te.encode(JSON.stringify(o)))),u=new Uint8Array(12+c.length);u.set(iv);u.set(c,12);return 'e1:'+b64(u)};
+const dec=async(k,s)=>{const u=ub(s.slice(3));return JSON.parse(td.decode(await crypto.subtle.decrypt({name:'AES-GCM',iv:u.slice(0,12),additionalData:te.encode(k)},KEY,u.slice(12))))};
+
+// ---------- জমা রাখা ও আদান-প্রদান ----------
+const ls=(k,v)=>{try{if(v===undefined)return JSON.parse(localStorage.getItem('tmo:'+k));v===null?localStorage.removeItem('tmo:'+k):localStorage.setItem('tmo:'+k,JSON.stringify(v))}catch(e){return null}};
+const api=async q=>{const body=JSON.stringify(q);
+if(window.google?.script?.run)return new Promise((ok,no)=>google.script.run.withSuccessHandler(t=>{try{ok(JSON.parse(t))}catch(e){no(e)}}).withFailureHandler(no).api(body));
+const c=new AbortController(),t=setTimeout(()=>c.abort(),45000);
+try{return await(await fetch(window.API_URL,{method:'POST',body,credentials:'omit',headers:{'Content-Type':'text/plain;charset=utf-8'},signal:c.signal})).json()}finally{clearTimeout(t)}};
+let SES=null,E={},OUT={},REV=0,seq=0,busy=false,net='',tmr=null,dirty=false,down=false;
+const persist=()=>ls('d',{e:E,o:OUT,r:REV});
+const chip=()=>{const n=Object.keys(OUT).length;$('net').textContent=net=='off'?L('ইন্টারনেট নেই','Offline')+(n?L(', '+bn(n)+'টা পাঠানো বাকি',', '+n+' waiting to send'):''):n?L('পাঠাচ্ছি...','Sending...'):net=='ok'?L('সব জমা আছে','All saved'):L('আনছি...','Loading...')};
+async function put(k,o){if(o)DOC[k]=o;else delete DOC[k];const n=++seq;OUT[k]=n;build();const v=o?await enc(k,o):'';if(OUT[k]===n)E[k]=v;persist();chip();clearTimeout(tmr);tmr=setTimeout(sync,500)}
+async function sync(){if(busy||!SES||!KEY)return;busy=true;const ses=SES;let again=false;
+try{const send=Object.keys(OUT).filter(k=>E[k]!==undefined).slice(0,60),mark=send.map(k=>OUT[k]);
+const r=await api({op:'sync',token:ses.token,since:REV,docs:send.map(k=>({k,v:E[k]}))});if(SES!==ses)return;
+if(r.err=='auth')return logout(L('আবার ঢুকতে হবে','Please sign in again'));if(r.err)throw Error(r.m||r.err);
+send.forEach((k,i)=>{if(OUT[k]===mark[i])delete OUT[k]});
+if(r.no?.length){toast(L('এটা বদলানোর অনুমতি নেই','You cannot change this'));REV=0;again=true}
+let ch=false;if(r.reset){Object.keys(DOC).forEach(k=>{if(!OUT[k]){delete DOC[k];delete E[k]}});ch=true}
+for(const d of r.docs){if(OUT[d.k]||E[d.k]===d.v)continue;if(!d.v){delete DOC[d.k];delete E[d.k];ch=true;continue}
+try{DOC[d.k]=await dec(d.k,d.v);E[d.k]=d.v;ch=true}catch(e){}}
+if(!again)REV=r.rev;net='ok';persist();if(ch){build();soft()}if(Object.keys(OUT).length)again=true}
+catch(e){net='off'}finally{busy=false;chip()}
+if(again){clearTimeout(tmr);tmr=setTimeout(sync,800)}}
+// কেউ টাইপ করতে থাকলে তার ঘর নড়াচড়া করা হয় না
+const typing=()=>{const a=document.activeElement;return a&&$('pn').contains(a)&&/INPUT|SELECT|TEXTAREA/.test(a.tagName)};
+function soft(){if(typing()||down){dirty=true;draw();return}dirty=false;show()}
+function beat(){if(today()!=DAY){DAY=today();LD=add(DAY,-1);MO=ymOf(LD);build();soft()}if(document.visibilityState=='visible')sync()}
+
+// ---------- ঢোকা ----------
+function gate(h){$('app').hidden=true;$('gate').hidden=false;$('gate').innerHTML=`<div class="gb"><div class="gs">${[0,2,4].map(i=>`<svg viewBox="-28 -104 56 108" aria-hidden="true">${man(CH0[i])}</svg>`).join('')}</div>${h}</div>`}
+const gi=(id,l,x)=>`<div class="f"><label for="${id}">${l}</label><input id="${id}" ${x}></div>`;
+function askLogin(m=''){gate(`<h1>টাঙ্গাইল টিম অফিস</h1><p class="s">আপনার ফোন নম্বর আর PIN দিন।</p>${gi('gp1','ফোন নম্বর','type="tel" inputmode="tel" autocomplete="tel"')}${gi('gp2','PIN','type="password" inputmode="numeric" autocomplete="current-password"')}<button class="b" data-a="login" id="gb">ঢুকুন</button><div class="err" id="ge" aria-live="polite">${esc0(m)}</div>`)}
+let PEND=null;
+function askPass(m=''){const f=!PEND.check;gate(`<h1>${f?'টিমের পাসকোড ঠিক করুন':'টিমের পাসকোড'}</h1><p class="s">${f?'এই পাসকোড দিয়ে সব তথ্যে তালা পড়বে। কমপক্ষে ১০ অক্ষর দিন। হারালে আগের তথ্য আর ফেরত আসবে না, তাই লিখে রাখুন।':'টিমের সবার পাসকোড একই। এই ফোনে একবারই দিতে হবে।'}</p>${gi('gc1','পাসকোড','type="password" autocomplete="off"')}${f?gi('gc2','আবার লিখুন','type="password" autocomplete="off"'):''}<button class="b" data-a="pass" id="gb">${f?'তালা বসান':'খুলুন'}</button><div class="err" id="ge" aria-live="polite">${esc0(m)}</div>`)}
+const gerr=m=>{$('ge').textContent=m;$('gb').disabled=false;$('gb').style.opacity=1},gwait=()=>{$('ge').textContent='একটু অপেক্ষা করুন...';$('gb').disabled=true;$('gb').style.opacity=.6};
+function logout(m){SES=null;KEY=null;ls('s',null);ls('d',null);DOC={};E={};OUT={};REV=0;net='';askLogin(m)}
+async function enter(ses,raw){setTeam(ses.team);SES=ses;await setKey(raw);ls('s',{...ses,raw});const d=ls('d');if(d){E=d.e||{};OUT=d.o||{};REV=d.r||0;seq=Math.max(0,...Object.values(OUT));for(const k in E)if(E[k])try{DOC[k]=await dec(k,E[k])}catch(e){delete E[k];REV=0}}
+S={me:ses.me,tab:ses.me==5?'over':'todo',d:{},lang:ls('lang')||'bn'};build();$('gate').hidden=true;$('app').hidden=false;scene0();show();chip();sync()}
+
+// ---------- কপি ও মেসেজ ----------
+const nz=x=>x==null?'':f2(x),shD=s=>dn(s)+'-'+ME[P(s).getMonth()].slice(0,3)+'-'+s.slice(2,4);
+const pRows=()=>H.map((n,h)=>{if(!done(h))return [n,...Array(9).fill('')];const p=pv(h,LD),a=av(h,LD);return [n,f2(p),f2(a),(a/p*100).toFixed(2)+'%',nz(pT(h)),nz(trg(h)),f2(mP(h)),f2(mA(h)),(mA(h)/mP(h)*100).toFixed(2)+'%',shD(DAY)]});
+function projMsg(){const D=H.map((_,h)=>h).filter(done);if(!D.length)return '';const a=sum(D.map(h=>pv(h,LD))),b=sum(D.map(h=>av(h,LD))),t=D.map(pT);
+return `*Tangail Area*${D.length<10?` (${D.length} of 10 houses)`:''}\nLast Day Projection: ${f2(a)} CR\nLast Day Ach: ${f2(b)} CR\n% of Ach: ${Math.round(b/a*100)} %\n\nMTD Ach Against Proj: ${(sum(D.map(mA))/sum(D.map(mP))*100).toFixed(2)} %\nToday's projection: ${t.every(x=>x!=null)?f2(sum(t))+' CR':'Not uploaded'}`}
+
+// ---------- পাতাগুলো ----------
+const noP=ym=>!H.some((_,h)=>pj(h,ym)),pfile=()=>`<div class="box"><h3>${L('মাসের প্রজেকশন ফাইল','Monthly projection file')}</h3><p class="s">${L('মাসে একবার একজন Excel ফাইলটা দিলেই সবার হয়ে যাবে। ফাইলের নাম যা-ই হোক, ভেতরের তারিখ দেখে পড়বে।','One person adds the Excel file once a month for everyone. Any file name works, because it reads the dates inside.')}</p><label for="xf">${L('Excel ফাইল (.xlsx, .xlsb)','Excel file (.xlsx, .xlsb)')}</label><input type="file" id="xf" accept=".xlsx,.xlsb,.xls"><div class="err" id="ex" aria-live="polite">${[MO,ymOf(DAY)].filter((x,i,a)=>a.indexOf(x)==i).map(ym=>`<span class="${noP(ym)?'bad':'ok'}">${mName(ym)}: ${noP(ym)?L('এখনও দেওয়া হয়নি','not added yet'):L(bn(H.filter((_,h)=>pj(h,ym)).length)+'টা হাউজের প্রজেকশন আছে',H.filter((_,h)=>pj(h,ym)).length+' houses loaded')}</span>`).join('<br>')}</div></div>`;
+const mName=ym=>L(MB[+ym.slice(5)-1]+' '+bn(ym.slice(0,4)),ME[+ym.slice(5)-1]+' '+ym.slice(0,4));
+const sd=s=>L(bn(dn(s))+' '+MB[P(s).getMonth()].slice(0,99)+', '+wd(P(s).getDay()),WE[P(s).getDay()]+', '+dn(s)+' '+ME[P(s).getMonth()].slice(0,3));
+const aBox=(h,s,v)=>`<div><label for="a${h}_${s}">${sd(s)}</label><input id="a${h}_${s}" inputmode="decimal" autocomplete="off" value="${V(`a${h}_${s}`,v??'')}" placeholder="0.00"><div class="s">${pv(h,s)==null?'':L('প্রজে. ','Proj. ')+f2(pv(h,s))}</div></div>`;
+const days=h=>{const m=miss(h);return m.length?m:[LD]};
+PN.proj=i=>{if(noP(MO))return `<h2>${L('এচিভমেন্ট বসান','Enter achievement')}</h2><p>${L('আগে '+mName(MO)+' মাসের প্রজেকশন ফাইলটা দিতে হবে।','The '+mName(MO)+' projection file is needed first.')}</p>`+pfile();
+let s=`<h2>${L('এচিভমেন্ট বসান','Enter achievement')}</h2><p>${L('হিসাব কোটিতে। যে দিনগুলো বাদ গেছে, সেগুলোর ঘর নিজে থেকেই আসবে।','Figures are in crore. Boxes for missed days appear by themselves.')}</p>`;
+s+=houses(i).map(h=>`<div class="box"><h3>${esc(H[h])}</h3><div class="g3">${fresh(h)?`<div style="grid-column:span 2"><label for="b${h}">${L('প্রথমবার: '+sd(LD)+' পর্যন্ত MTD Ach','First time: MTD Ach up to '+sd(LD))}</label><input id="b${h}" inputmode="decimal" autocomplete="off" value="${V('b'+h)}" placeholder="0.00"></div>`:''}${days(h).map(d=>aBox(h,d,av(h,d))).join('')}</div><div class="err" id="e${h}" aria-live="polite">${done(h)?`<span class="ok">${L('জমা আছে','Submitted')}</span>`:''}</div>${row('MTD Projection',f2(mP(h)))}${row('MTD Ach','-','y'+h)}${row('% MTD Ach','-','z'+h)}${row(L('আজকের প্রজেকশন',"Today's projection"),pT(h)==null?'-':f2(pT(h)))}</div>`).join('');
+s+=`<button class="b" data-a="subp">${houses(i).every(done)?L('আবার জমা দিন','Submit again'):L('জমা দিন','Submit')}</button><div class="err" id="ep" aria-live="polite"></div>`;
+const ho=houses(i).map(h=>[h,H[h]]),last=ymOf(DAY)+'-'+String(mlen(ymOf(DAY))).padStart(2,'0');
+s+=`<details data-id="fix"${S.det=='fix'?' open':''}><summary>${L('আগের দিনের এচিভ ঠিক করুন','Correct an earlier day')}</summary><div class="box">${sel('fh',L('হাউজ','House'),ho,ho[0][0])}<div class="g2">${inp('fd',L('তারিখ','Date'),LD,`type="date" max="${LD}"`)}${inp('fv',L('সঠিক এচিভ','Correct ach'),'','inputmode="decimal" placeholder="0.00"')}</div><button class="b2" data-a="fix">${L('ঠিক করুন','Correct it')}</button><div class="err" id="ef" aria-live="polite"></div></div></details>`;
+if(!noP(ymOf(DAY)))s+=`<details data-id="chp"${S.det=='chp'?' open':''}><summary>${L('প্রজেকশন বদলান','Change projection')}</summary><div class="box"><p class="s">${L('না বদলালে ফাইলের সংখ্যাই থাকবে। আগের দিন বদলানো যায় না।',"The file's number stays unless you change it. Past days cannot be changed.")}</p>${sel('ph',L('হাউজ','House'),ho,ho[0][0])}<div class="g2">${inp('pd',L('তারিখ','Date'),DAY,`type="date" min="${DAY}" max="${last}"`)}${inp('pv',L('নতুন প্রজেকশন','New projection'),'','inputmode="decimal" placeholder="0.00"')}</div><button class="b2" data-a="chp">${L('বদলান','Change')}</button><div class="err" id="ec" aria-live="polite"></div></div></details>`;return s};
+PN.inv=i=>{let s=`<h2>ইনভেস্টমেন্ট</h2><p>হাউজের মেসেজটা কপি করে এখানে পেস্ট করুন, সংখ্যা নিজে থেকেই বসে যাবে।</p><div class="f"><label for="msg">হাউজের মেসেজ</label><textarea id="msg" placeholder="এখানে পেস্ট করুন">${V('msg')}</textarea></div><button class="b" data-a="parse">মেসেজ থেকে বসান</button><div id="pm" aria-live="polite" style="margin:10px 0">${S.pm||''}</div>`;
+return s+houses(i).map(h=>{const v=S.inv[h]||{},q=REQ[h];return `<div class="box"><h3>${esc(H[h])}</h3><div class="g3">${[['w','WB'],['c','CASH'],['b','BANK']].map(([k,l])=>`<div><label for="v${h}${k}">${l}</label><input id="v${h}${k}" inputmode="decimal" autocomplete="off" placeholder="0.00" value="${V('v'+h+k,v[k]??'')}"></div>`).join('')}</div>${row('Requirement',q?f2(q[0]+q[1]):'-')}${row('Total','-','vt'+h)}${row('Total %','-','vp'+h)}<div class="bs"><button class="b2" data-a="subi" data-v="${h}">${S.inv[h]?'আবার জমা দিন':'জমা দিন'}</button></div><div class="err" id="ei${h}" aria-live="polite">${S.inv[h]?'<span class="ok">জমা আছে</span>':''}</div></div>`}).join('')};
+PN.copy=()=>{const mis=H.filter((_,h)=>!done(h)).length,mi=H.filter((_,h)=>!S.inv[h]).length,nq=REQ.filter(q=>!q).length;
+return `<h2>OneDrive-এর জন্য কপি</h2><p>হাউজের ক্রম আপনাদের শিটের মতোই। যাঁর দায়িত্ব, তিনি কপি করে পেস্ট করবেন।</p><div class="box"><h3>প্রজেকশন</h3><p class="s">${L('শিটে F5 ঘরে পেস্ট হবে। Last Day মানে '+bd(LD)+'।','Paste at cell F5. Last Day means '+bd(LD)+'.')} ${mis?`<span class="bad">${bn(mis)}টা হাউজ বাকি, ওগুলোর সারি ফাঁকা যাবে।</span>`:'<span class="ok">১০টা হাউজই এসেছে।</span>'}</p><div class="scroll">${tbl(['DH','LD Proj','LD Ach','%','Today','TRG','MTD Proj','MTD Ach','%','Date'],pRows())}</div><div class="bs"><button class="b" data-a="cpt" data-v="p">প্রজেকশন কপি</button></div></div><div class="box"><h3>ইনভেস্টমেন্ট</h3><p class="s">আজকের তারিখের WB ঘরে পেস্ট হবে, তিনটা কলাম। ${mi?`<span class="bad">${bn(mi)}টা হাউজ বাকি।</span>`:'<span class="ok">১০টা হাউজই এসেছে।</span>'}</p><div class="scroll">${tbl(['DH','WB','CASH','BANK'],iRows())}</div><div class="bs"><button class="b" data-a="cpt" data-v="i">ইনভেস্টমেন্ট কপি</button></div></div><p class="s">যে ঘরে ফর্মুলা আছে তার ওপর পেস্ট করলে ফর্মুলা মুছে যাবে, তাই প্রথমবার একটা কপি শিটে করে দেখুন।</p>${pfile()}<div class="box"><h3>Requirement</h3><p class="s">${nq?`<span class="bad">${L(bn(nq)+'টা হাউজের Requirement বসানো হয়নি।',nq+' houses have no requirement yet.')}</span> `:''}${L('ইনভেস্টমেন্ট শিটের B4 থেকে C13 (WB আর CASH, ১০ সারি) কপি করে এখানে পেস্ট করুন। শুধু বদলালে আবার দেবেন।','Copy B4 to C13 of the investment sheet (WB and CASH, 10 rows) and paste here. Repeat only when it changes.')}</p><textarea id="rq" aria-label="Requirement" placeholder="0.00	0.00">${V('rq')}</textarea><div class="bs"><button class="b2" data-a="rq">${L('Requirement বসান','Set requirement')}</button></div><div class="err" id="er" aria-live="polite"></div></div><textarea id="cpbox" hidden aria-label="কপি করার লেখা"></textarea>`};
+const delB=(id,k)=>`<button class="b2" data-a="del" data-k="${id}" data-v="${k}">${S.sure==id?L('নিশ্চিত? আবার চাপুন','Sure? Tap again'):L('কাজটা বাদ দিন','Remove task')}</button>`;
+PN.over=()=>{const D=H.map((_,h)=>h).filter(done),I2=H.map((_,h)=>h).filter(h=>S.inv[h]&&REQ[h]),tp=H.map((_,h)=>pT(h)),tg=H.map((_,h)=>trg(h));
+let s=`<h2>${L('আজকের অবস্থা','Today')}</h2><div class="g2"><div class="box"><div class="s">${L('MTD এচিভ ('+bn(D.length)+'টা হাউজ)','MTD ach ('+D.length+' houses)')}</div><div class="big">${D.length?pc(sum(D.map(mA)),sum(D.map(mP))):'-'}</div></div><div class="box"><div class="s">${L('ইনভেস্টমেন্ট ('+bn(I2.length)+'টা হাউজ)','Investment ('+I2.length+' houses)')}</div><div class="big">${I2.length?pc(sum(I2.map(h=>S.inv[h].w+S.inv[h].c+S.inv[h].b)),sum(I2.map(h=>REQ[h][0]+REQ[h][1]))):'-'}</div></div></div><div class="box">${row(L('আজকের এরিয়া প্রজেকশন','Area projection today'),tp.some(x=>x==null)?'-':f2(sum(tp))+L(' কোটি',' Cr'))}${row(L('মাসের টার্গেট','Monthly target'),tg.some(x=>x==null)?'-':f2(sum(tg))+L(' কোটি',' Cr'))}</div>${invBox()}<h3 class="gh">কে কোথায়</h3>${bossLoc()}`;
+s+=N5.map(i=>{const t=T[i],n=t.h.filter(h=>S.inv[h]).length;return `<div class="pr">${face(S.ch[i])}<div><b>${t.n}</b><div>${where(i)}</div><div class="s">${L('এচিভ ','Ach ')}${S.sub[i]?`<span class="ok">${L('দিয়েছেন','given')}</span>`:`<span class="bad">${L('বাকি','pending')}</span>`}${L(', ইনভেস্টমেন্ট ',', investment ')}${bn(n)}/${bn(2)}${S.vis[i].some(x=>x.i)?L(', ভিজিট '+bn(agents(i))+' এজেন্ট',', '+agents(i)+' agents visited'):''}</div></div></div>`}).join('');
+const K=S.tk.filter(k=>k.fin<=add(DAY,14)).sort((a,b)=>b.urg-a.urg||(a.fin<b.fin?-1:1));
+s+=`<h3 class="gh">কাজের অবস্থা</h3>`+(K.length?'':`<p class="s">${L('সামনের দুই সপ্তাহে কোনো কাজ নেই','Nothing due in the next two weeks')}</p>`)+K.map(k=>`<div class="box${k.urg&&!k.cd?' urg':''}"><h3>${esc(k.t)}</h3><p class="s">${k.all?'কম্পাইল: ':'দায়িত্ব: '}${T[k.c].s}, ${bd(k.fin)}${k.tm?', '+tb(k.tm):''}</p>${k.all?row('নিজের অংশ দিয়েছেন',bn(Object.keys(k.dn).length)+'/৪'):''}${k.cd?`<p class="ok">আপনাকে ${via(k.cd)} দেওয়া হয়েছে</p>${k.seen?'<span class="ok">দেখেছেন</span>':`<button class="b2" data-a="seen" data-k="${k.id}">দেখেছি</button>`}`:`<p class="bad">এখনও আসেনি</p>${k.m?'':delB(k.id,'tk')}`}</div>`).join('');return s};
+function where(i){const l=S.loc[i],o=out(i),v=onLv(i);return v?L('ছুটিতে, রিলিভার '+T[v.r].s,'On leave, reliever '+T[v.r].s):(o?L('মার্কেটে, '+tb(o.o)+' থেকে','In the market since '+tb(o.o))+(o.mk?', '+esc(o.mk):'')+(o.wy?', '+wy(o.wy):''):l?esc(H[l.h]):`<span class="bad">${L('লোকেশন জানাননি','Location not shared')}</span>`)+(l?L(', পুল কার '+(l.car?'আছে':'নেই'),', pool car: '+(l.car?'yes':'no')):'')}
+PN.give=()=>{const all=R('gt','1')=='1',fin=R('gd',nextW(add(DAY,1))),u=!!R('gu',false),m=R('gm','0')=='1';
+return `<h2>নতুন কাজ দিন</h2><div class="box">${inp('gs','মেইলের Subject')}${sel('gt','কারা করবেন',[['1','সবাই দেবেন, একজন কম্পাইল করবেন'],['0','শুধু একজন করবেন']],'1')}${sel('gc',all?'কম্পাইল কে করবেন':'কে করবেন',N5.map(j=>[j,T[j].n]),0)}${sel('gm','কতবার',[['0','একবার'],['1','প্রতি মাসে']],'0')}<div class="g2">${inp('gd','বসের কাছে শেষ তারিখ',fin,`type="date" min="${DAY}"`)}${all&&!m?inp('gp','সবার অংশের শেষ তারিখ',autoP(fin),`type="date" min="${DAY}"`):''}</div>${m?sel('gr','তারিখ শুক্র-শনিবার হলে',[['next','পরের রবিবার'],['prev','আগের বৃহস্পতিবার']],'next'):`<label class="ck"><input type="checkbox" id="gu"${u?' checked':''}> আর্জেন্ট</label>${u?inp('gh','কয়টার মধ্যে','12:00','type="time"'):''}`}<button class="b" data-a="give">কাজটা দিন</button><div class="err" id="eg" aria-live="polite">${fin&&we(fin)&&!m?bd(fin)+' ছুটির দিন, তারিখটা দেখে নিন':''}</div></div><h3 class="gh">প্রতি মাসের বাঁধা কাজ</h3>${S.rc.length?`<div class="box">${S.rc.map(k=>{let ym=k.from>ymOf(DAY)?k.from:ymOf(DAY),f=occ(+ym.slice(0,4),+ym.slice(5)-1,k.day,k.rule);if(f<DAY){ym=addM(ym,1);f=occ(+ym.slice(0,4),+ym.slice(5)-1,k.day,k.rule)}return row(esc(k.t)+'<br><span class="s">'+T[k.c].s+L(', প্রতি মাসের '+bn(k.day)+' তারিখ',', day '+k.day+' of each month')+'</span>',bd(f)+'<br>'+delB(k.id,'rc'))}).join('')}</div>`:`<p class="s">${L('এখনও নেই','None yet')}</p>`}`};
+const char0=PN.char;PN.char=i=>char0(i)+`<div class="box"><b>${T[i].n}</b><p class="s">${L('এই ফোন থেকে বের হলে আবার ফোন নম্বর, PIN আর পাসকোড লাগবে।','After signing out you need your phone number, PIN and passcode again.')}</p><button class="b2" data-a="bye">${S.sure=='bye'?L('নিশ্চিত? আবার চাপুন','Sure? Tap again'):L('বের হন','Sign out')}</button></div>`;
+
+function live(){const i=S.me;if(S.tab=='proj'&&!noP(MO))houses(i).forEach(h=>{const D=days(h),v=D.map(d=>num($(`a${h}_${d}`)?.value)),full=v.every(x=>x!=null);let a=null;
+if(fresh(h))a=num($('b'+h).value);else if(full)a=mA(h)+sum(D.map((d,k)=>ymOf(d)==MO?v[k]-(av(h,d)||0):0));
+$('y'+h).textContent=a==null?'-':f2(a);$('z'+h).textContent=a==null?'-':pc(a,mP(h));
+const odd=D.filter((d,k)=>v[k]!=null&&pv(h,d)&&(v[k]>pv(h,d)*2.5||v[k]<pv(h,d)*.3)),e=$('e'+h);if(odd.length)e.textContent=L(odd.map(sd).join('; ')+': সংখ্যাটা অস্বাভাবিক, দশমিক ঠিক আছে তো?',odd.map(sd).join('; ')+': this looks unusual. Is the decimal right?');else if(/দশমিক|decimal/.test(e.textContent))e.textContent=''});
+if(S.tab=='inv')houses(i).forEach(h=>{const v=['w','c','b'].map(k=>num($('v'+h+k).value)),ok=v[0]!=null&&v[1]!=null,t=sum(v.map(x=>x||0));$('vt'+h).textContent=ok?f2(t):'-';$('vp'+h).textContent=ok&&REQ[h]?pc(t,REQ[h][0]+REQ[h][1]):'-'})}
+
+// ---------- বোতাম ----------
+const gone=h=>Object.keys(S.d).forEach(k=>{if(k.startsWith('a'+h+'_')||k=='b'+h)delete S.d[k]}),nid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,6);
+const setA=(h,s,v)=>{const ym=ymOf(s),x=ac(h,ym)||{a:{}};return put('ac/'+ym+'/'+h,{...x,a:{...x.a,[dn(s)]:v}})};
+Object.assign(A,{
+who(v){const i=+v;toast(T[i].s+': '+(i==5?(S.bl===''?L('লোকেশন জানাননি','Location not shared'):S.bl=='L'?L('ছুটিতে','On leave'):HT[S.bl]):where(i).replace(/<[^>]+>/g,'')).replace(/&#(\d+);/g,(m,c)=>String.fromCharCode(c)))},
+lang(v){S.lang=v;ls('lang',v);S.pm='';$('toast').textContent='';show();chip()},
+ch(v,e){const c={...S.ch[S.me],[e.dataset.k]:+v};put('ch/'+S.me,c);show()},
+con(){const c={...S.ch[S.me],ph:$('cp'+S.me).value.trim(),em:$('ce'+S.me).value.trim()};clr('cp'+S.me,'ce'+S.me);put('ch/'+S.me,c);show();toast('সেভ হয়েছে')},
+subp(){const bad=[];let n=0;houses(S.me).forEach(h=>{const D=days(h),v=D.map(d=>num($(`a${h}_${d}`).value)),f=fresh(h),b=f?num($('b'+h).value):0;if(v.some(x=>x==null)||b==null)return bad.push(HS[h]);if(f&&b<v[0])return bad.push(HS[h]);
+const g={};D.forEach((d,k)=>(g[ymOf(d)]??={})[dn(d)]=v[k]);Object.entries(g).forEach(([ym,o])=>{const x=ac(h,ym)||{a:{}};put('ac/'+ym+'/'+h,{...x,a:{...x.a,...o},...(f?{b:{d:dn(LD)-1,v:+(b-v[0]).toFixed(4)}}:{})})});gone(h);n++});
+show();if(bad.length)$('ep').textContent=L('সব ঘরে সঠিক সংখ্যা বসান: ','Enter a valid number in every box: ')+bad.join(', ');if(n)toast(sum(S.sub)==5?'সবাই দিয়েছেন, রিপোর্ট বসের কাছে গেছে':'জমা হয়েছে')},
+fix(){const h=+$('fh').value,d=$('fd').value,v=num($('fv').value),x=ac(h,ymOf(d||LD)),E=m=>$('ef').textContent=m;if(!d||d>LD)return E(L('তারিখটা দেখুন','Check the date'));if(v==null)return E(L('সঠিক সংখ্যা বসান','Enter a valid number'));if(x?.b&&dn(d)<=x.b.d)return E(L('এই দিনটা শুরুর মোটের ভেতরে ধরা আছে, আলাদা করে বদলানো যায় না।','This day is inside the opening total and cannot be changed separately.'));if(!x)return E(L('এই মাসে এখনও কিছু জমা নেই','Nothing is saved for this month yet'));setA(h,d,v);clr('fv');S.det='fix';show();$('ef').innerHTML=`<span class="ok">${L('ঠিক করা হয়েছে','Corrected')}</span>`},
+chp(){const v=num($('pv').value),h=+$('ph').value,d=$('pd').value,E=m=>$('ec').textContent=m;if(!v)return E(L('নতুন সংখ্যাটা বসান','Enter the new number'));const x=d&&pj(h,ymOf(d));if(!x||d<DAY)return E(L('তারিখটা দেখুন','Check the date'));const p=[...x.p];p[dn(d)-1]=v;put('pj/'+ymOf(d)+'/'+h,{...x,p});clr('pv');S.det='chp';show();const df=sum(p)-x.t,big=Math.abs(df)>.05;$('ec').textContent=L(`${sd(d)}: প্রজেকশন এখন ${f2(v)}।`+(big?` মাসের যোগফল টার্গেটের চেয়ে ${f2(Math.abs(df))} কোটি ${df>0?'বেশি':'কম'}।`:''),`${sd(d)}: projection is now ${f2(v)}.`+(big?` The month total is ${f2(Math.abs(df))} Cr ${df>0?'above':'below'} target.`:''))},
+rq(){const r=en($('rq').value).trim().split(/\n/).map(l=>l.trim().split(/[\t ,;]+/).map(num));if(r.length!=10||r.some(x=>x[0]==null||x[1]==null)){$('er').textContent=L('১০ সারি আর দুই কলাম (WB, CASH) লাগবে','10 rows and two columns (WB, CASH) are needed');return}r.forEach((x,h)=>put('rq/'+h,{w:x[0],c:x[1]}));clr('rq');show();toast(L('Requirement বসেছে','Requirement set'))},
+parse(){const r=parse($('msg').value),w=[];if(r.h<0){S.pm='<span class="bad">হাউজের নাম পাইনি। DH লাইনটা দেখুন, বা নিচে হাতে বসান।</span>';return show()}
+if(!houses(S.me).includes(r.h)){S.pm=`<span class="bad">এটা ${esc(H[r.h])}-এর মেসেজ, আপনার হাউজের না।</span>`;return show()}
+const nm={w:'WB',c:'CASH',b:'BANK'};['w','c','b'].forEach(k=>{if(r[k]!=null)S.d['v'+r.h+k]=String(r[k]);else{S.d['v'+r.h+k]='';w.push(nm[k]+' পাইনি')}});const dm=s=>s.split('-').reverse().join('-');
+if(!r.date)w.push('তারিখ পাইনি');else if(r.date!=DAY)w.push(L('মেসেজের তারিখ '+bn(dm(r.date))+', কিন্তু আজ '+bn(dm(DAY)),'The message is dated '+dm(r.date)+', but today is '+dm(DAY)));
+S.pm=`<span class="ok">${esc(H[r.h])}-এ বসিয়েছি, মিলিয়ে জমা দিন।</span>${r.ds!=null&&r.dp!=null?`<br>DSO ${bn(r.ds)} জনের ${bn(r.dp)} জন উপস্থিত`:''}${w.length?`<br><span class="bad">${w.join('। ')}</span>`:''}`;show()},
+subi(v){const g=k=>num($('v'+v+k).value),w=g('w'),c=g('c'),b=$('v'+v+'b').value.trim()?g('b'):0;if(w==null||c==null||b==null){$('ei'+v).textContent=X('WB আর CASH-এ সঠিক সংখ্যা বসান');return}clr('v'+v+'w','v'+v+'c','v'+v+'b','msg');S.pm='';put('iv/'+DAY+'/'+v,{w,c,b});show();toast('ইনভেস্টমেন্ট জমা হয়েছে')},
+subl(){const l=S.loc[S.me]||{},h=S.d.lh??l.h,c=S.d.lc??l.car;if(h==null||c==null){$('el').textContent=X('হাউজ আর পুল কার, দুটোই বাছাই করুন');return}clr('lh','lc');put('lo/'+DAY+'/'+S.me,{h,car:c});show();toast('লোকেশন জানানো হয়েছে')},
+go(){const v=[...S.vis[S.me],{o:now(),ar:$('ma').value.trim(),mk:$('mm').value.trim(),wy:$('mw').value}];clr('ma','mm','mw');put('vi/'+DAY+'/'+S.me,{v});show();toast('বস দেখছেন আপনি মার্কেটে')},
+back(){const n=num($('mn').value);if(n==null||n%1){$('em').textContent=X('কয়টা এজেন্ট, পূর্ণ সংখ্যায় লিখুন');return}const t=$('mi').value||now(),v=S.vis[S.me].map(x=>x.i?x:{...x,i:t,n});clr('mn','mi');put('vi/'+DAY+'/'+S.me,{v});show();toast('ফেরার খবর জানানো হয়েছে')},
+unlv(v){put('lv/'+S.lv[+v].id,null);show();toast('ছুটি বাতিল')},
+agree(v){const {id,...l}=S.lv[+v];put('lv/'+id,{...l,ok:1});show()},
+done(v,e){const k=S.tk.find(k=>k.id==e.dataset.k);S.op=null;put('td/'+k.id+'/'+S.me,{v});show();toast(via(v)+' দেওয়া হয়েছে')},
+op(v,e){S.op=S.op==e.dataset.k?null:e.dataset.k;show()},
+undo(v,e){put('td/'+e.dataset.k+'/'+S.me,null);show()},
+no(v,e){put('td/'+e.dataset.k+'/'+v,null);show();toast(T[v].s+'-এর লিস্টে কাজটা ফিরে গেছে')},
+seen(v,e){put('ts/'+e.dataset.k,{y:1});show()},
+del(v,e){const k=e.dataset.k;if(S.sure!=k){S.sure=k;return show()}S.sure=null;put(v+'/'+k,null);show();toast(L('কাজটা বাদ গেছে','Task removed'))},
+bye(){if(S.sure!='bye'){S.sure='bye';return show()}if(Object.keys(OUT).length){sync();S.sure=null;show();return toast(L('কিছু তথ্য পাঠানো বাকি, একটু পরে চেষ্টা করুন','Some data is still sending, try again shortly'))}logout('')},
+give(){const t=$('gs').value.trim(),fin=$('gd').value,all=$('gt').value=='1',m=$('gm').value=='1',E=x=>$('eg').textContent=X(x);if(!t){$('gs').focus();return E('Subject লিখুন')}if(!fin||fin<DAY)return E('শেষ তারিখটা দেখুন');const c=+$('gc').value,all1=all?1:0;
+if(m)put('rc/'+nid(),{t,c,all:all1,day:dn(fin),rule:$('gr').value,from:ymOf(fin)});else{const part=all?$('gp').value||autoP(fin):null;if(part&&(part>fin||part<DAY))return E('সবার অংশের তারিখটা দেখুন');const u=$('gu').checked;put('tk/'+nid(),{t,c,all:all1,fin,part,urg:u?1:0,tm:u?$('gh').value||'12:00':''})}
+clr('gs','gt','gc','gd','gp','gu','gh','gm','gr');show();toast(all?'সবার লিস্টে কাজটা চলে গেছে':L(T[c].s+'-এর লিস্টে কাজটা চলে গেছে','Added to '+T[c].s+"'s list"))},
+async login(){const ph=en($('gp1').value).replace(/\D/g,''),pin=en($('gp2').value).trim();if(ph.length<10||pin.length<4)return gerr('ফোন নম্বর আর PIN ঠিকমতো দিন');gwait();try{const r=await api({op:'login',phone:ph,pin});if(r.err=='wait')return gerr('অনেকবার ভুল হয়েছে। ১৫ মিনিট পরে চেষ্টা করুন।');if(r.err)return gerr(r.err=='login'?'ফোন নম্বর বা PIN মিলছে না':'সমস্যা হয়েছে, আবার চেষ্টা করুন');PEND=r;askPass()}catch(e){gerr('ইন্টারনেট দেখুন, তারপর আবার চাপুন')}},
+async pass(){const p=$('gc1').value,f=!PEND.check;if(f&&p.trim().length<10)return gerr('কমপক্ষে ১০ অক্ষর দিন');if(f&&p!==$('gc2').value)return gerr('দুটো পাসকোড এক হয়নি');if(!p)return gerr('পাসকোড লিখুন');gwait();
+try{const raw=await derive(p,PEND.salt);await setKey(raw);let first=0;if(f){const r=await api({op:'check',token:PEND.token,check:await enc('check',{ok:1})});if(r.err)return gerr('সমস্যা হয়েছে, আবার চেষ্টা করুন');PEND.check=r.check;first=r.first}
+try{await dec('check',PEND.check)}catch(e){KEY=null;if(f)return askPass('অন্য কেউ আগেই পাসকোড ঠিক করেছেন, সেটা দিন');return gerr('পাসকোড মিলছে না')}
+await enter({token:PEND.token,me:PEND.me,team:PEND.team},raw);if(first&&(S.me==0||S.me==5)){const from=addM(ymOf(DAY),1);[['parameters','Parameters Projection',0,0,1,'next'],['roi','ROI Compile',0,1,10,'next'],['swap','Swap Report',2,0,20,'prev']].forEach(([id,t,c,all,day,rule])=>put('rc/'+id,{t,c,all,day,rule,from}));show()}}catch(e){gerr('ইন্টারনেট দেখুন, তারপর আবার চাপুন')}}});
+A.lv=()=>{const a=$('la').value,b=$('lb').value,r=$('lr').value,w=$('lw').value=='x'?$('lx').value.trim():$('lw').value,E=m=>$('ev').textContent=X(m);if(!a||!b||b<a)return E('তারিখ দুটো দেখুন');if(a<DAY)return E('আগের তারিখে ছুটি বসানো যায় না');if(!w)return E('কারণটা লিখুন');if(r==='')return E('রিলিভার বাছাই করুন');
+const cl=x=>S.lv.some(l=>l.i==x&&l.a<=b&&l.b>=a);if(cl(+r))return E(T[r].s+' নিজেই তখন ছুটিতে');if(cl(S.me))return E('এই তারিখে আপনার ছুটি আগেই বসানো আছে');if(S.lv.some(l=>l.r==S.me&&l.a<=b&&l.b>=a))return E('এই তারিখে আপনি নিজেই অন্যের রিলিভার');
+clr('la','lb','lw','lx','lr');put('lv/'+nid(),{i:S.me,a,b,w,r:+r});show();toast('মেইল তৈরি')};
+
+// ---------- প্রজেকশন ফাইল ----------
+const lib=()=>window.XLSX?Promise.resolve():new Promise((r,j)=>{const s=document.createElement('script');s.src='https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js';s.onload=r;s.onerror=j;document.head.append(s)});
+const serial=ym=>Math.round(Date.UTC(+ym.slice(0,4),+ym.slice(5)-1,1)/864e5)+25569;
+async function file(f){if(!f)return;const E=m=>{if($('ex'))$('ex').textContent=m};E(L('ফাইল পড়ছি...','Reading the file...'));
+try{await lib();const wb=XLSX.read(await f.arrayBuffer()),want=[ymOf(DAY),MO,addM(ymOf(DAY),1)],seen=new Set;let hit=null;
+for(const ym of want){if(hit)break;const D0=serial(ym),n=mlen(ym);for(const nm of wb.SheetNames){const a=XLSX.utils.sheet_to_json(wb.Sheets[nm],{header:1,raw:true});for(let r=0;r<Math.min(a.length,10)&&!hit;r++){const w=a[r]||[];w.forEach(x=>{if(typeof x=='number'&&x>45000&&x<60000){const d=new Date((x-25569)*864e5);seen.add(d.toISOString().slice(0,7))}});const c0=w.findIndex(x=>x===D0);if(c0<0||w[c0+n-1]!==D0+n-1)continue;hit={ym,n,a,r,c0,tc:w.findIndex(x=>/target/i.test(x))}}if(hit)break}}
+if(!hit)return E(seen.size?L('ফাইলে আছে '+[...seen].slice(0,3).map(mName).join(', ')+', কিন্তু দরকার '+mName(want[0]),'The file has '+[...seen].slice(0,3).map(mName).join(', ')+', but '+mName(want[0])+' is needed'):L('ফাইলে পুরো মাসের তারিখ পাইনি','No full month of dates found in the file'));
+const {ym,n,a,r,c0,tc}=hit,p=H.map(()=>null);a.slice(r+1).forEach(w=>{const h=H.findIndex(x=>w.some(y=>typeof y=='string'&&norm(y)==norm(x)));if(h>=0&&!p[h]){const v=w.slice(c0,c0+n).map(x=>typeof x=='number'?x:NaN);if(v.length==n&&v.every(x=>x>=0))p[h]={p:v.map(x=>+x.toFixed(4)),t:tc>=0&&+w[tc]?+(+w[tc]).toFixed(4):+sum(v).toFixed(4)}}});
+const ms=H.filter((_,h)=>!p[h]);if(ms.length)return E(L('এই হাউজগুলো পাইনি: ','Houses not found: ')+ms.join(', '));
+p.forEach((x,h)=>put('pj/'+ym+'/'+h,x));show();toast(L(mName(ym)+' মাসের প্রজেকশন বসেছে',mName(ym)+' projection loaded'))}catch(e){E(L('ফাইলটা পড়া যায়নি, আবার চেষ্টা করুন','Could not read the file, please try again'))}}
+
+// ---------- শুরু ----------
+document.addEventListener('keydown',e=>{if(e.key=='Enter'&&!$('gate').hidden)$('gb')?.click()});
+document.addEventListener('pointerdown',()=>down=true,true);['pointerup','pointercancel'].forEach(x=>document.addEventListener(x,()=>setTimeout(()=>{down=false},350),true));
+setInterval(()=>{if(dirty&&!typing()&&!down&&SES)soft()},700);setInterval(beat,15000);
+document.addEventListener('visibilitychange',beat);window.addEventListener('online',beat);
+(async()=>{if(!window.google?.script?.run&&!/^https:\/\/script\.google\.com\/.+\/exec$/.test(window.API_URL||''))return gate('<h1>লিংক বসানো বাকি</h1><p>index.html ফাইলের ওপরে API_URL-এর জায়গায় আপনার Web app-এর লিংক বসান। লিংকের শেষে /exec থাকবে।</p>');const s=ls('s');if(s?.token&&s.raw&&s.team)try{return await enter({token:s.token,me:s.me,team:s.team},s.raw)}catch(e){}askLogin()})();
+
+}
+</script></body></html>
